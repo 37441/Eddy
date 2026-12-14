@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="user_scripts">Scripts de usuario</string>
+    <string name="user_scripts_summary">Instala scripts del catálogo para modificar páginas</string>
+    <string name="catalog">Catálogo</string>
+    <string name="installed">Instalados</string>
+    <string name="install">Instalar</string>
+    <string name="installed_marker">Instalado</string>
+    <string name="refresh">Actualizar</string>
+    <string name="refresh_catalog">Actualizar catálogo</string>
+    <string name="search_scripts">Buscar scripts</string>
+    <string name="catalog_unavailable">Catálogo no disponible</string>
+    <string name="showing_the_saved_copy">Mostrando la copia guardada en este dispositivo.</string>
+    <string name="no_scripts_match">Ningún script coincide</string>
+    <string name="no_scripts_installed">No hay scripts instalados</string>
+    <string name="install_one_from_the_catalog">Instala uno desde la pestaña Catálogo.</string>
+    <string name="remove_user_script">Eliminar script</string>
+    <string name="this_deletes_the_script_from_eddy">Esto elimina «%1$s» de Eddy.</string>
+    <string name="user_scripts_run_only_on_pages_they_match">Los scripts solo se ejecutan en las páginas que declaran en su bloque de metadatos.</string>
+    <string name="every_page">Todas las páginas</string>
+    <string name="all">Todos</string>
+    <string name="actions">Acciones</string>
+    <string name="script_installed">Script instalado</string>
+    <string name="script_removed">Script eliminado</string>
+    <string name="could_not_install_script">No se pudo instalar el script</string>
+    <string name="script_download_failed">No se pudo descargar el script</string>
+</resources>

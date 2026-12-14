@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="user_scripts">Scripts utilisateur</string>
+    <string name="user_scripts_summary">Installez des scripts depuis le catalogue pour modifier les pages</string>
+    <string name="catalog">Catalogue</string>
+    <string name="installed">Installés</string>
+    <string name="install">Installer</string>
+    <string name="installed_marker">Installé</string>
+    <string name="refresh">Actualiser</string>
+    <string name="refresh_catalog">Actualiser le catalogue</string>
+    <string name="search_scripts">Rechercher des scripts</string>
+    <string name="catalog_unavailable">Catalogue indisponible</string>
+    <string name="showing_the_saved_copy">Affichage de la copie enregistrée sur cet appareil.</string>
+    <string name="no_scripts_match">Aucun script ne correspond</string>
+    <string name="no_scripts_installed">Aucun script installé</string>
+    <string name="install_one_from_the_catalog">Installez-en un depuis l’onglet Catalogue.</string>
+    <string name="remove_user_script">Supprimer le script</string>
+    <string name="this_deletes_the_script_from_eddy">Cela supprime « %1$s » d’Eddy.</string>
+    <string name="user_scripts_run_only_on_pages_they_match">Les scripts ne s’exécutent que sur les pages déclarées dans leur bloc de métadonnées.</string>
+    <string name="every_page">Toutes les pages</string>
+    <string name="all">Tous</string>
+    <string name="actions">Actions</string>
+    <string name="script_installed">Script installé</string>
+    <string name="script_removed">Script supprimé</string>
+    <string name="could_not_install_script">Impossible d’installer le script</string>
+    <string name="script_download_failed">Impossible de télécharger le script</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="user_scripts">Benutzerskripte</string>
+    <string name="user_scripts_summary">Skripte aus dem Katalog installieren, um Seiten zu verändern</string>
+    <string name="catalog">Katalog</string>
+    <string name="installed">Installiert</string>
+    <string name="install">Installieren</string>
+    <string name="installed_marker">Installiert</string>
+    <string name="refresh">Aktualisieren</string>
+    <string name="refresh_catalog">Katalog aktualisieren</string>
+    <string name="search_scripts">Skripte suchen</string>
+    <string name="catalog_unavailable">Katalog nicht verfügbar</string>
+    <string name="showing_the_saved_copy">Die auf diesem Gerät gespeicherte Kopie wird angezeigt.</string>
+    <string name="no_scripts_match">Keine Skripte gefunden</string>
+    <string name="no_scripts_installed">Keine Skripte installiert</string>
+    <string name="install_one_from_the_catalog">Installiere eines aus dem Katalog-Tab.</string>
+    <string name="remove_user_script">Skript entfernen</string>
+    <string name="this_deletes_the_script_from_eddy">Dadurch wird „%1$s“ aus Eddy gelöscht.</string>
+    <string name="user_scripts_run_only_on_pages_they_match">Skripte laufen nur auf Seiten, die sie in ihrem Metadatenblock angeben.</string>
+    <string name="every_page">Jede Seite</string>
+    <string name="all">Alle</string>
+    <string name="actions">Aktionen</string>
+    <string name="script_installed">Skript installiert</string>
+    <string name="script_removed">Skript entfernt</string>
+    <string name="could_not_install_script">Skript konnte nicht installiert werden</string>
+    <string name="script_download_failed">Skript konnte nicht heruntergeladen werden</string>
+</resources>

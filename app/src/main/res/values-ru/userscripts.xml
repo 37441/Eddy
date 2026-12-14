@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="user_scripts">Пользовательские скрипты</string>
+    <string name="user_scripts_summary">Устанавливайте скрипты из каталога, чтобы изменять страницы</string>
+    <string name="catalog">Каталог</string>
+    <string name="installed">Установленные</string>
+    <string name="install">Установить</string>
+    <string name="installed_marker">Установлен</string>
+    <string name="refresh">Обновить</string>
+    <string name="refresh_catalog">Обновить каталог</string>
+    <string name="search_scripts">Поиск скриптов</string>
+    <string name="catalog_unavailable">Каталог недоступен</string>
+    <string name="showing_the_saved_copy">Показана копия, сохранённая на этом устройстве.</string>
+    <string name="no_scripts_match">Подходящих скриптов нет</string>
+    <string name="no_scripts_installed">Скрипты не установлены</string>
+    <string name="install_one_from_the_catalog">Установите скрипт на вкладке «Каталог».</string>
+    <string name="remove_user_script">Удалить скрипт</string>
+    <string name="this_deletes_the_script_from_eddy">Это удалит «%1$s» из Eddy.</string>
+    <string name="user_scripts_run_only_on_pages_they_match">Скрипты запускаются только на страницах, указанных в их блоке метаданных.</string>
+    <string name="every_page">Все страницы</string>
+    <string name="all">Все</string>
+    <string name="actions">Действия</string>
+    <string name="script_installed">Скрипт установлен</string>
+    <string name="script_removed">Скрипт удалён</string>
+    <string name="could_not_install_script">Не удалось установить скрипт</string>
+    <string name="script_download_failed">Не удалось скачать скрипт</string>
+</resources>

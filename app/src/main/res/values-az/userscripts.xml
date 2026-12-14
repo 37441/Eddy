@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="user_scripts">İstifadəçi skriptləri</string>
+    <string name="user_scripts_summary">Səhifələri dəyişmək üçün kataloqdan skript quraşdırın</string>
+    <string name="catalog">Kataloq</string>
+    <string name="installed">Quraşdırılmış</string>
+    <string name="install">Quraşdır</string>
+    <string name="installed_marker">Quraşdırılıb</string>
+    <string name="refresh">Yenilə</string>
+    <string name="refresh_catalog">Kataloqu yenilə</string>
+    <string name="search_scripts">Skript axtar</string>
+    <string name="catalog_unavailable">Kataloq əlçatan deyil</string>
+    <string name="showing_the_saved_copy">Bu cihazda saxlanılmış surət göstərilir.</string>
+    <string name="no_scripts_match">Uyğun skript yoxdur</string>
+    <string name="no_scripts_installed">Quraşdırılmış skript yoxdur</string>
+    <string name="install_one_from_the_catalog">Kataloq bölməsindən birini quraşdırın.</string>
+    <string name="remove_user_script">Skripti sil</string>
+    <string name="this_deletes_the_script_from_eddy">Bu, “%1$s” skriptini Eddy-dən siləcək.</string>
+    <string name="user_scripts_run_only_on_pages_they_match">Skriptlər yalnız metadata blokunda bildirdikləri səhifələrdə işləyir.</string>
+    <string name="every_page">Bütün səhifələr</string>
+    <string name="all">Hamısı</string>
+    <string name="actions">Əməliyyatlar</string>
+    <string name="script_installed">Skript quraşdırıldı</string>
+    <string name="script_removed">Skript silindi</string>
+    <string name="could_not_install_script">Skript quraşdırıla bilmədi</string>
+    <string name="script_download_failed">Skript endirilə bilmədi</string>
+</resources>

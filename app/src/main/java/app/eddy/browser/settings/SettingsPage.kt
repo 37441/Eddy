@@ -1,7 +1,7 @@
 package app.eddy.browser.settings
 
-import app.eddy.browser.util.str
 import app.eddy.browser.R
+import app.eddy.browser.util.str
 import androidx.annotation.StringRes
 
 /** Destinations inside the settings screen; the root list is the empty back stack. */
