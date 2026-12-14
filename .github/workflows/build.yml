@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      build_instrumentation:
+        description: Also run the emulator instrumentation job
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -42,6 +48,7 @@ jobs:
   instrumentation:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_instrumentation }}
     steps:
       - uses: actions/checkout@v7
 
