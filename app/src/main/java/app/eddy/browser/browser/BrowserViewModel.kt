@@ -58,6 +58,11 @@ import app.eddy.browser.privacy.clearBrowsingData as clearStoredBrowsingData
 import app.eddy.browser.passwords.ClipboardClearReceiver
 import app.eddy.browser.privacy.SiteFeature
 import app.eddy.browser.settings.SettingsPage
+import app.eddy.browser.userscripts.InstalledScript
+import app.eddy.browser.userscripts.RepoScript
+import app.eddy.browser.userscripts.UserScriptEngine
+import app.eddy.browser.userscripts.UserScriptStore
+import app.eddy.browser.userscripts.catalogLanguageTag
 import app.eddy.browser.util.UrlUtils
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CancellationException
@@ -84,7 +89,7 @@ import app.eddy.browser.home.Wallpaper
 import app.eddy.browser.widget.SearchWidget
 import java.util.UUID
 
-enum class Screen { BROWSER, TABS, BOOKMARKS, HISTORY, DOWNLOADS, PASSWORDS, SETTINGS, PDF, SOURCE }
+enum class Screen { BROWSER, TABS, BOOKMARKS, HISTORY, DOWNLOADS, PASSWORDS, SETTINGS, PDF, SOURCE, USER_SCRIPTS }
 
 /** A downloaded PDF opened in the built-in reader. */
 class OpenPdf(val uri: String, val name: String)
@@ -189,6 +194,15 @@ class BrowserViewModel(private val app: Application) : AndroidViewModel(app), Br
     var onboardingSuppressed by mutableStateOf(false)
         private set
     val settingsStack = mutableStateListOf<SettingsPage>()
+
+    // ---- user scripts ---------------------------------------------------------------------
+    val scriptRepository = container.scriptRepository
+    val userScripts = container.userScripts
+    val scriptCatalog = container.scriptCatalog
+    private var catalogJob: Job? = null
+    /** Id of the catalog entry currently downloading, so the row can show a spinner. */
+    var installingScript by mutableStateOf<String?>(null)
+        private set
 
     val suggestions = MutableStateFlow<List<Suggestion>>(emptyList())
     val effects = Channel<UiEffect>(Channel.UNLIMITED)
@@ -445,6 +459,8 @@ class BrowserViewModel(private val app: Application) : AndroidViewModel(app), Br
             screen == Screen.SETTINGS && settingsStack.isNotEmpty() -> { settingsStack.removeAt(settingsStack.lastIndex); true }
             screen == Screen.PDF -> { closePdf(); true }
             screen == Screen.SOURCE -> { closeSource(); true }
+            // The script catalog is opened from settings, so back returns there rather than to the page.
+            screen == Screen.USER_SCRIPTS -> { screen = Screen.SETTINGS; true }
             screen != Screen.BROWSER -> { screen = Screen.BROWSER; true }
             fullscreen -> { toggleFullscreen(); true }
             tab == null -> false
@@ -909,6 +925,83 @@ class BrowserViewModel(private val app: Application) : AndroidViewModel(app), Br
             .putExtra(Intent.EXTRA_STREAM, Uri.parse(pdf.uri))
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         effects.trySend(UiEffect.Launch(Intent.createChooser(send, null)))
+    }
+
+    // ---- user scripts ---------------------------------------------------------------------
+
+    /** Wrapped source of every enabled script whose @match covers [url]; the factory injects these at document start. */
+    override fun userScriptSources(url: String): List<String> =
+        userScripts.scripts.value
+            .filter { it.enabled && UserScriptStore.matches(it.matches, url) }
+            .map { UserScriptEngine.wrap(it) }
+
+    /** Loads the catalog unless it is already in memory or a fetch is running. */
+    fun ensureScriptCatalogLoaded(force: Boolean = false) {
+        if (!force && (scriptCatalog.scripts.isNotEmpty() || catalogJob?.isActive == true)) return
+        refreshScriptCatalog()
+    }
+
+    fun refreshScriptCatalog() {
+        catalogJob?.cancel()
+        scriptCatalog.startLoading()
+        catalogJob = viewModelScope.launch {
+            scriptRepository.load(refresh = true).fold(
+                onSuccess = { scriptCatalog.success(it.scripts, it.fromCache) },
+                onFailure = { scriptCatalog.failure(it.message ?: str(R.string.catalog_unavailable)) },
+            )
+        }
+    }
+
+    /** Downloads the script body and stores it; the catalog entry's first channel is used. */
+    fun installScript(script: RepoScript, then: (Boolean) -> Unit = {}) {
+        val url = script.primaryUrl
+        if (url == null) {
+            snackbar(str(R.string.could_not_install_script))
+            then(false)
+            return
+        }
+        installingScript = script.id
+        viewModelScope.launch {
+            val result = runCatching {
+                val code = scriptRepository.scriptSource(url)
+                val tag = catalogLanguageTag()
+                userScripts.install(script.id, url, code, script.name(tag), script.description(tag))
+                applyUserScriptsToTabs()
+            }
+            installingScript = null
+            if (result.isSuccess) snackbar(str(R.string.script_installed)) else snackbar(str(R.string.could_not_install_script))
+            then(result.isSuccess)
+        }
+    }
+
+    fun setUserScriptEnabled(script: InstalledScript, enabled: Boolean) {
+        viewModelScope.launch {
+            userScripts.setEnabled(script.id, enabled)
+            applyUserScriptsToTabs()
+        }
+    }
+
+    fun removeUserScript(script: InstalledScript) {
+        viewModelScope.launch {
+            userScripts.remove(script.id)
+            applyUserScriptsToTabs()
+            snackbar(str(R.string.script_removed))
+        }
+    }
+
+    /** Re-injects into the page already open, so toggling a script takes effect without a reload. */
+    private suspend fun applyUserScriptsToTabs() {
+        val scripts = userScripts.scripts.value.filter { it.enabled }
+        withContext(Dispatchers.Main) {
+            tabs.tabs.forEach { tab ->
+                val view = tab.webView ?: return@forEach
+                if (tab.incognito) return@forEach
+                val url = tab.url
+                val matching = scripts.filter { UserScriptStore.matches(it.matches, url) }
+                if (matching.isEmpty()) return@forEach
+                matching.forEach { script -> view.evaluateJavascript(UserScriptEngine.wrap(script), null) }
+            }
+        }
     }
 
     fun snackbar(text: String, action: String? = null, block: (() -> Unit)? = null) {

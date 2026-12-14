@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="user_scripts">User scripts</string>
+    <string name="user_scripts_summary">Install scripts from the catalog to change pages</string>
+    <string name="catalog">Catalog</string>
+    <string name="installed">Installed</string>
+    <string name="install">Install</string>
+    <string name="installed_marker">Installed</string>
+    <string name="refresh">Refresh</string>
+    <string name="refresh_catalog">Refresh catalog</string>
+    <string name="search_scripts">Search scripts</string>
+    <string name="catalog_unavailable">Catalog unavailable</string>
+    <string name="showing_the_saved_copy">Showing the copy saved on this device.</string>
+    <string name="no_scripts_match">No scripts match</string>
+    <string name="no_scripts_installed">No scripts installed</string>
+    <string name="install_one_from_the_catalog">Install one from the catalog tab.</string>
+    <string name="remove_user_script">Remove script</string>
+    <string name="this_deletes_the_script_from_eddy">This deletes “%1$s” from Eddy.</string>
+    <string name="user_scripts_run_only_on_pages_they_match">Scripts only run on the pages they declare in their metadata block.</string>
+    <string name="every_page">Every page</string>
+    <string name="all">All</string>
+    <string name="actions">Actions</string>
+    <string name="script_installed">Script installed</string>
+    <string name="script_removed">Script removed</string>
+    <string name="could_not_install_script">Could not install the script</string>
+    <string name="script_download_failed">Could not download the script</string>
+</resources>

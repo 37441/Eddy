@@ -50,4 +50,6 @@ interface BrowserHost {
     fun onAutofillMessage(tab: BrowserTab, origin: String, data: String, reply: JavaScriptReplyProxy)
     /** The page called navigator.clipboard.readText(); answer through [reply] once the user decides. */
     fun onClipboardRead(tab: BrowserTab, origin: String, reply: JavaScriptReplyProxy)
+    /** Wrapped source of every enabled user script whose metadata matches [url]; injected at document start. */
+    fun userScriptSources(url: String): List<String>
 }

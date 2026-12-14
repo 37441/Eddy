@@ -33,11 +33,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Email
+import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Settings
@@ -48,7 +48,6 @@ import androidx.compose.material.icons.rounded.Tab
 import androidx.compose.material3.MaterialTheme
 import app.eddy.browser.ui.theme.Dimens
 import androidx.compose.ui.Alignment
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.size
@@ -92,7 +91,6 @@ import app.eddy.browser.ui.components.EddyIconButton
 import app.eddy.browser.ui.components.ScreenScaffold
 import app.eddy.browser.ui.components.SearchField
 import app.eddy.browser.ui.components.TextInputDialog
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 
 @Composable
@@ -151,7 +149,6 @@ fun SettingsScreen(vm: BrowserViewModel, settings: Settings) {
 @Composable
 private fun RootPage(vm: BrowserViewModel, searching: Boolean, query: String, onQuery: (String) -> Unit) {
     fun open(p: SettingsPage) = vm.settingsStack.add(p)
-    BetaBanner()
     if (searching) SearchField(query, onQuery, str(R.string.search_settings), Modifier.padding(top = 6.dp), autoFocus = true)
     if (searching && query.isNotBlank()) {
         val results = searchSettings(query)
@@ -177,6 +174,8 @@ private fun RootPage(vm: BrowserViewModel, searching: Boolean, query: String, on
         NavRow(str(R.string.tabs_2), { open(SettingsPage.TABS) }, str(R.string.restore_layout_closing), Icons.Rounded.Tab)
         GroupDivider()
         NavRow(str(R.string.advanced), { open(SettingsPage.ADVANCED) }, str(R.string.user_agent_developer), Icons.Rounded.Build)
+        GroupDivider()
+        NavRow(str(R.string.user_scripts), { vm.screen = Screen.USER_SCRIPTS }, str(R.string.user_scripts_summary), Icons.Rounded.Extension)
     }
     SettingsGroup {
         NavRow(str(R.string.about_eddy), { open(SettingsPage.ABOUT) }, str(R.string.version_and_default_browser), Icons.Rounded.Info)
@@ -407,22 +406,3 @@ private fun AboutHeader(open: (String) -> Unit) {
     }
 }
 
-/** Slim reminder that the app is still pre-release; shown at the top of the settings list. */
-@Composable
-private fun BetaBanner() {
-    Surface(
-        Modifier.fillMaxWidth().padding(horizontal = Dimens.gutter).padding(top = 4.dp),
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.tertiaryContainer,
-        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-    ) {
-        Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.Science, null, Modifier.size(18.dp))
-            Text(
-                str(R.string.beta_eddy_is_in_development_expect_bugs),
-                Modifier.padding(start = 10.dp),
-                style = MaterialTheme.typography.labelMedium,
-            )
-        }
-    }
-}

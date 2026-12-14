@@ -581,7 +581,6 @@ Chaque site, moteur de recherche et hébergeur de liste que vous contactez peut 
     <string name="opens_a_system_prompt">Ouvre une invite système</string>
     <string name="eddy_has_no_advertising_analytics_or_tra">Eddy ne contient aucun code de publicité, de statistiques ou de pistage et n’envoie aucune télémétrie. Il se connecte au réseau pour charger les pages que vous ouvrez, obtenir des suggestions de recherche (si activées), récupérer les favicons des sites de votre page d’accueil, mettre à jour les listes de filtres et envoyer les messages d’assistance que vous écrivez.</string>
     <string name="version">Version %1$s</string>
-    <string name="beta_eddy_is_in_development_expect_bugs">Bêta · Eddy est en développement. Attendez-vous à des bugs.</string>
     <string name="please_wait_min_before_sending_another_m">Veuillez patienter %1$s min avant d’envoyer un autre message.</string>
     <string name="sent_thanks_for_reaching_out">Envoyé. Merci de votre message.</string>
     <string name="could_not_send_check_your_connection_and">Échec de l’envoi. Vérifiez votre connexion et réessayez.</string>

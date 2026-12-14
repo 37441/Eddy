@@ -580,7 +580,6 @@ Ayarlarınızı ixrac etsəniz (Ayarlar &gt; Əlavə &gt; Ayarları ixrac et), E
     <string name="opens_a_system_prompt">Sistem dialoqunu açır</string>
     <string name="eddy_has_no_advertising_analytics_or_tra">Eddy-də reklam, analitika və ya izləmə kodu yoxdur və o, telemetriya göndərmir. O, açdığınız səhifələri yükləmək, axtarış təkliflərini almaq (aktivdirsə), başlanğıc səhifənizdəki saytların ikonalarını almaq, filtr siyahılarını yeniləmək və yazdığınız dəstək mesajlarını göndərmək üçün şəbəkəyə qoşulur.</string>
     <string name="version">Versiya %1$s</string>
-    <string name="beta_eddy_is_in_development_expect_bugs">Beta · Eddy hazırlanma mərhələsindədir. Xətalar ola bilər.</string>
     <string name="please_wait_min_before_sending_another_m">Başqa mesaj göndərməzdən əvvəl %1$s dəq gözləyin.</string>
     <string name="sent_thanks_for_reaching_out">Göndərildi. Müraciətiniz üçün təşəkkürlər.</string>
     <string name="could_not_send_check_your_connection_and">Göndərmək mümkün olmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.</string>

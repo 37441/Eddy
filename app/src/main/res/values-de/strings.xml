@@ -580,7 +580,6 @@ Jede Website, Suchmaschine und jeder Listenanbieter, den du kontaktierst, kann d
     <string name="opens_a_system_prompt">Öffnet einen Systemdialog</string>
     <string name="eddy_has_no_advertising_analytics_or_tra">Eddy enthält keinen Werbe-, Analyse- oder Tracking-Code und sendet keine Telemetrie. Es verbindet sich mit dem Netzwerk, um die von dir geöffneten Seiten zu laden, Suchvorschläge abzurufen (falls aktiviert), Favicons für Websites auf deiner Startseite abzurufen, Filterlisten zu aktualisieren und von dir geschriebene Support-Nachrichten zu senden.</string>
     <string name="version">Version %1$s</string>
-    <string name="beta_eddy_is_in_development_expect_bugs">Beta · Eddy ist in Entwicklung. Rechne mit Fehlern.</string>
     <string name="please_wait_min_before_sending_another_m">Bitte warte %1$s Min., bevor du eine weitere Nachricht sendest.</string>
     <string name="sent_thanks_for_reaching_out">Gesendet. Danke für deine Nachricht.</string>
     <string name="could_not_send_check_your_connection_and">Senden fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>

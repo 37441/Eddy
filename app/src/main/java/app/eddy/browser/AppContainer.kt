@@ -27,6 +27,9 @@ import app.eddy.browser.privacy.ContentBlocker
 import app.eddy.browser.privacy.FilterUpdateService
 import app.eddy.browser.privacy.SitePermissions
 import app.eddy.browser.tabs.TabThumbnailManager
+import app.eddy.browser.userscripts.CatalogState
+import app.eddy.browser.userscripts.ScriptRepository
+import app.eddy.browser.userscripts.UserScriptStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -64,6 +67,11 @@ class AppContainer(private val app: Application) {
     val favicons by lazy { FaviconCache(app, scope) }
     val thumbnails by lazy { TabThumbnailManager(app, scope) }
     val blocker by lazy { ContentBlocker(app, scope) }
+
+    /** Remote script catalog and the scripts the user installed; both live for the whole process. */
+    val scriptRepository by lazy { ScriptRepository(app) }
+    val userScripts by lazy { UserScriptStore(app) }
+    val scriptCatalog by lazy { CatalogState() }
     val downloads by lazy { DownloadEngine(app, scope, database.downloads(), { settings.value }) { android.webkit.CookieManager.getInstance().getCookie(it).orEmpty() } }
 
     /** True when the app was installed earlier and has since been updated (first install time and last update differ). */
@@ -87,6 +95,8 @@ class AppContainer(private val app: Application) {
             }
             history.prune()
         }
+        // Installed user scripts live on disk; load them before the first page so they inject on the first load.
+        scope.launch { userScripts.load() }
         scope.launch {
             downloads.events.collect { event ->
                 val open = PendingIntent.getActivity(

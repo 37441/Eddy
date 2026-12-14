@@ -582,7 +582,6 @@
     <string name="opens_a_system_prompt">Открывает системный диалог</string>
     <string name="eddy_has_no_advertising_analytics_or_tra">В Eddy нет кода рекламы, аналитики или отслеживания, и он не отправляет телеметрию. Он обращается к сети, чтобы загружать открываемые вами страницы, получать поисковые подсказки (если они включены), загружать значки сайтов со стартовой страницы, обновлять списки фильтров и отправлять написанные вами сообщения в поддержку.</string>
     <string name="version">Версия %1$s</string>
-    <string name="beta_eddy_is_in_development_expect_bugs">Бета · Eddy в разработке. Возможны ошибки.</string>
     <string name="please_wait_min_before_sending_another_m">Подождите %1$s мин, прежде чем отправить ещё одно сообщение.</string>
     <string name="sent_thanks_for_reaching_out">Отправлено. Спасибо, что написали.</string>
     <string name="could_not_send_check_your_connection_and">Не удалось отправить. Проверьте подключение и повторите попытку.</string>

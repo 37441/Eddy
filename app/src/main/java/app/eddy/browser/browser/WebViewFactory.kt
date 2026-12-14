@@ -220,6 +220,30 @@ class WebViewFactory(private val appContext: Context, private val host: BrowserH
             !isOnline() -> WebSettings.LOAD_CACHE_ELSE_NETWORK
             else -> WebSettings.LOAD_DEFAULT
         }
+        applyUserScripts(view, url)
+    }
+
+    /**
+     * User scripts are registered per navigation and removed from the previous one first, so a script that
+     * only matches site A cannot run on site B. Incognito tabs get none: a script could write to storage.
+     */
+    @SuppressLint("RequiresFeature")
+    private fun applyUserScripts(view: EddyWebView, url: String) {
+        // prepare() also runs from shouldInterceptRequest, which is on a background thread; WebView script
+        // registration must happen on the UI thread or WebView throws.
+        if (android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) {
+            view.post { applyUserScripts(view, url) }
+            return
+        }
+        view.userScripts.forEach { runCatching { it.remove() } }
+        view.userScripts = emptyList()
+        if (view.incognito) return
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return
+        val sources = host.userScriptSources(url)
+        if (sources.isEmpty()) return
+        view.userScripts = sources.mapNotNull { source ->
+            runCatching { WebViewCompat.addDocumentStartJavaScript(view, source, setOf("*")) }.getOrNull()
+        }
     }
 
     /** Request blocking removes the ad but leaves its empty slot behind; this hides the slot too. */

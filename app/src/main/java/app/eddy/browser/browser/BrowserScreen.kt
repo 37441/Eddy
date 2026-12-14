@@ -126,6 +126,7 @@ import app.eddy.browser.ui.components.ChoiceDialog
 import app.eddy.browser.ui.components.LocalFavicons
 import app.eddy.browser.ui.theme.Dimens
 import app.eddy.browser.ui.theme.EddyTheme
+import app.eddy.browser.userscripts.ScriptRepositoryScreen
 import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.width
@@ -190,6 +191,7 @@ fun BrowserRoot(vm: BrowserViewModel) {
                 Overlay(vm.screen == Screen.PDF, overlayModifier) { PdfScreen(vm) }
                 Overlay(vm.screen == Screen.SOURCE, overlayModifier) { SourceScreen(vm) }
                 Overlay(vm.screen == Screen.SETTINGS, overlayModifier) { SettingsScreen(vm, settings) }
+                Overlay(vm.screen == Screen.USER_SCRIPTS, overlayModifier) { ScriptRepositoryScreen(vm) }
 
                 val snackbar = remember { SnackbarHostState() }
                 LaunchedEffect(Unit) {

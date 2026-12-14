@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="user_scripts">用户脚本</string>
+    <string name="user_scripts_summary">从脚本仓库安装，用来改写网页</string>
+    <string name="catalog">仓库</string>
+    <string name="installed">已安装</string>
+    <string name="install">安装</string>
+    <string name="installed_marker">已安装</string>
+    <string name="refresh">刷新</string>
+    <string name="refresh_catalog">刷新仓库</string>
+    <string name="search_scripts">搜索脚本</string>
+    <string name="catalog_unavailable">仓库暂时打不开</string>
+    <string name="showing_the_saved_copy">正在显示本机保存的副本。</string>
+    <string name="no_scripts_match">没有匹配的脚本</string>
+    <string name="no_scripts_installed">还没有安装脚本</string>
+    <string name="install_one_from_the_catalog">去“仓库”页挑一个安装。</string>
+    <string name="remove_user_script">删除脚本</string>
+    <string name="this_deletes_the_script_from_eddy">这会从 Eddy 中删除“%1$s”。</string>
+    <string name="user_scripts_run_only_on_pages_they_match">脚本只会在其元数据声明匹配的页面上运行。</string>
+    <string name="every_page">所有页面</string>
+    <string name="all">全部</string>
+    <string name="actions">更多操作</string>
+    <string name="script_installed">脚本已安装</string>
+    <string name="script_removed">脚本已删除</string>
+    <string name="could_not_install_script">脚本安装失败</string>
+    <string name="script_download_failed">脚本下载失败</string>
+</resources>

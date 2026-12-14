@@ -581,7 +581,6 @@ Each site, search engine and list host you contact can see your IP address and t
     <string name="opens_a_system_prompt">Opens a system prompt</string>
     <string name="eddy_has_no_advertising_analytics_or_tra">Eddy has no advertising, analytics or tracking code and sends no telemetry. It contacts the network to load the pages you open, fetch search suggestions (if you enable them), fetch favicons for sites on your home page, update filter lists, and send support messages you write.</string>
     <string name="version">Version %1$s</string>
-    <string name="beta_eddy_is_in_development_expect_bugs">Beta · Eddy is in development. Expect bugs.</string>
     <string name="please_wait_min_before_sending_another_m">Please wait %1$s min before sending another message.</string>
     <string name="sent_thanks_for_reaching_out">Sent. Thanks for reaching out.</string>
     <string name="could_not_send_check_your_connection_and">Could not send. Check your connection and try again.</string>

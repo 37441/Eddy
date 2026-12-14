@@ -581,7 +581,6 @@ Cada site, mecanismo de pesquisa e host de lista que você contata pode ver seu 
     <string name="opens_a_system_prompt">Abre uma caixa de diálogo do sistema</string>
     <string name="eddy_has_no_advertising_analytics_or_tra">O Eddy não tem código de publicidade, análise ou rastreamento e não envia telemetria. Ele se conecta à rede para carregar as páginas que você abre, buscar sugestões de pesquisa (se ativadas), buscar favicons dos sites da sua página inicial, atualizar listas de filtros e enviar as mensagens de suporte que você escrever.</string>
     <string name="version">Versão %1$s</string>
-    <string name="beta_eddy_is_in_development_expect_bugs">Beta · O Eddy está em desenvolvimento. Espere bugs.</string>
     <string name="please_wait_min_before_sending_another_m">Aguarde %1$s min antes de enviar outra mensagem.</string>
     <string name="sent_thanks_for_reaching_out">Enviado. Obrigado pelo contato.</string>
     <string name="could_not_send_check_your_connection_and">Não foi possível enviar. Verifique sua conexão e tente de novo.</string>

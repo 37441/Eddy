@@ -581,7 +581,6 @@ Cada sitio, buscador y servidor de listas con el que contactas puede ver tu dire
     <string name="opens_a_system_prompt">Abre un aviso del sistema</string>
     <string name="eddy_has_no_advertising_analytics_or_tra">Eddy no tiene código de publicidad, analíticas ni rastreo, y no envía telemetría. Se conecta a la red para cargar las páginas que abres, obtener sugerencias de búsqueda (si las activas), obtener los iconos de los sitios de tu página de inicio, actualizar las listas de filtros y enviar los mensajes de soporte que escribas.</string>
     <string name="version">Versión %1$s</string>
-    <string name="beta_eddy_is_in_development_expect_bugs">Beta · Eddy está en desarrollo. Habrá errores.</string>
     <string name="please_wait_min_before_sending_another_m">Espera %1$s min antes de enviar otro mensaje.</string>
     <string name="sent_thanks_for_reaching_out">Enviado. Gracias por escribirnos.</string>
     <string name="could_not_send_check_your_connection_and">No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.</string>

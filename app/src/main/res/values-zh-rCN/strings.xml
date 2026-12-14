@@ -579,7 +579,6 @@
     <string name="opens_a_system_prompt">打开系统对话框</string>
     <string name="eddy_has_no_advertising_analytics_or_tra">Eddy 不含广告、分析或跟踪代码，也不发送遥测数据。它仅在以下情况下联网：加载你打开的页面、获取搜索建议（如已启用）、获取起始页上网站的图标、更新过滤列表，以及发送你撰写的支持消息。</string>
     <string name="version">版本 %1$s</string>
-    <string name="beta_eddy_is_in_development_expect_bugs">测试版 · Eddy 仍在开发中，可能存在错误。</string>
     <string name="please_wait_min_before_sending_another_m">请等待 %1$s 分钟后再发送下一条消息。</string>
     <string name="sent_thanks_for_reaching_out">已发送。感谢你的反馈。</string>
     <string name="could_not_send_check_your_connection_and">无法发送。请检查网络连接后重试。</string>
