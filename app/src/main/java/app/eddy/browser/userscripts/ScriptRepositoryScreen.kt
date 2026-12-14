@@ -52,6 +52,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 /**
  * The script catalog, ported from BetterVia's repository dialog: a remote list grouped by category plus the
@@ -287,7 +291,7 @@ private fun InstalledTab(
                     title = script.name,
                     checked = script.enabled,
                     onChange = { vm.setUserScriptEnabled(script, it) },
-                    subtitle = script.description.takeIf { it.isNotBlank() } ?: runDates(script),
+                    subtitle = script.description.takeIf { it.isNotBlank() } ?: installedLabel(script),
                     icon = Icons.Rounded.Extension,
                 )
                 Row(Modifier.fillMaxWidth().padding(start = Dimens.gutterLarge + 40.dp, end = Dimens.gutter, bottom = 8.dp)) {
@@ -353,4 +357,9 @@ private fun ScriptDetailDialog(
         dismissButton = { TextButton(onDismiss) { Text(str(R.string.cancel)) } },
     )
 }
+
+/** Shown in place of the description when a script's metadata has none: when it was installed. */
+private fun installedLabel(script: InstalledScript): String =
+    DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+        .format(Instant.ofEpochMilli(script.installedAt).atZone(ZoneId.systemDefault()))
 
