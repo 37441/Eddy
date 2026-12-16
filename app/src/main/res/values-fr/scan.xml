@@ -4,6 +4,6 @@
     <string name="scan_needs_camera">Eddy a besoin de la caméra pour scanner des codes QR.</string>
     <string name="grant_camera_access">Autoriser la caméra</string>
     <string name="point_the_camera_at_a_qr_code">Pointez la caméra vers un code QR</string>
-    <string name="camera_unavailable">La caméra n'est pas disponible sur cet appareil.</string>
+    <string name="camera_unavailable">La caméra n\'est pas disponible sur cet appareil.</string>
     <string name="scanned_text">Texte scanné</string>
 </resources>
