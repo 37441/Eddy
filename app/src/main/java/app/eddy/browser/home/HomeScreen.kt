@@ -70,7 +70,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.eddy.browser.browser.BrowserViewModel
-import app.eddy.browser.browser.Screen
 import app.eddy.browser.ui.components.EddyIconButton
 import app.eddy.browser.data.database.SiteVisit
 import app.eddy.browser.data.models.HomeDensity
@@ -155,11 +154,8 @@ fun HomeScreen(
             }
         }
         if (!incognito) EddyIconButton(
-            Icons.Rounded.Settings, str(R.string.settings),
-            {
-                vm.settingsStack.clear()
-                vm.screen = Screen.SETTINGS
-            },
+            Icons.Rounded.QrCodeScanner, str(R.string.scan_qr_code),
+            { vm.scanQrCode() },
             Modifier.align(Alignment.TopEnd).padding(contentPadding).padding(8.dp),
         )
       }

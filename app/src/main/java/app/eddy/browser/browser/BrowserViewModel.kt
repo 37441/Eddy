@@ -89,7 +89,7 @@ import app.eddy.browser.home.Wallpaper
 import app.eddy.browser.widget.SearchWidget
 import java.util.UUID
 
-enum class Screen { BROWSER, TABS, BOOKMARKS, HISTORY, DOWNLOADS, PASSWORDS, SETTINGS, PDF, SOURCE, USER_SCRIPTS }
+enum class Screen { BROWSER, TABS, BOOKMARKS, HISTORY, DOWNLOADS, PASSWORDS, SETTINGS, PDF, SOURCE, USER_SCRIPTS, SCAN }
 
 /** A downloaded PDF opened in the built-in reader. */
 class OpenPdf(val uri: String, val name: String)
@@ -335,8 +335,34 @@ class BrowserViewModel(private val app: Application) : AndroidViewModel(app), Br
         chromeVisible = true
     }
 
-    fun openInNewTab(url: String, incognito: Boolean = false, select: Boolean = true) {
-        val opener = tabs.selected
+    /** Opens the scanner. The camera permission is requested by the screen itself on first entry. */
+    fun scanQrCode() {
+        screen = Screen.SCAN
+    }
+
+    /**
+     * Routes a decoded QR payload. Web addresses and bare domains load in the current tab; other schemes
+     * such as tel: and mailto: go out to the system. Plain text is shown rather than searched, because a
+     * scanned label is not a query the user typed.
+     */
+    fun openScannedCode(raw: String) {
+        val text = raw.trim()
+        screen = Screen.BROWSER
+        if (text.isEmpty()) return
+        when {
+            UrlUtils.isUrl(text) -> navigate(UrlUtils.resolve(text, settings.searchEngine))
+            // Anything with a scheme the browser cannot load belongs to an app.
+            Regex("""^[a-z][a-z0-9+.-]*:""", RegexOption.IGNORE_CASE).containsMatchIn(text) -> {
+                runCatching {
+                    val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(text))
+                    effects.trySend(UiEffect.Launch(intent) { snackbar(str(R.string.no_app_can_open_this)) })
+                }.onFailure { snackbar(str(R.string.could_not_open_this)) }
+            }
+            else -> snackbar(text)
+        }
+    }
+
+    fun openInNewTab(url: String, incognito: Boolean = false, select: Boolean = true) {        val opener = tabs.selected
         tabs.newTab(url, incognito || opener?.incognito == true, select, opener)
         if (select) screen = Screen.BROWSER else snackbar(str(R.string.opened_in_a_new_tab), str(R.string.switch_label)) {
             tabs.tabs.lastOrNull { it.url == url }?.let(tabs::select)

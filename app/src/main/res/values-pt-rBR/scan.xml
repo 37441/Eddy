@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan_qr_code">Escanear código QR</string>
+    <string name="scan_needs_camera">O Eddy precisa da câmera para escanear códigos QR.</string>
+    <string name="grant_camera_access">Permitir câmera</string>
+    <string name="point_the_camera_at_a_qr_code">Aponte a câmera para um código QR</string>
+    <string name="camera_unavailable">A câmera não está disponível neste dispositivo.</string>
+    <string name="scanned_text">Texto escaneado</string>
+</resources>

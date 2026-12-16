@@ -346,12 +346,6 @@ private fun AboutHeader() {
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
         )
-        Text(
-            str(R.string.about_tagline),
-            Modifier.padding(top = 12.dp),
-            style = MaterialTheme.typography.bodyMedium,
-            textAlign = TextAlign.Center,
-        )
     }
 }
 

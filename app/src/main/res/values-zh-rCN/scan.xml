@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan_qr_code">扫一扫</string>
+    <string name="scan_needs_camera">Eddy 需要相机权限才能扫描二维码。</string>
+    <string name="grant_camera_access">允许使用相机</string>
+    <string name="point_the_camera_at_a_qr_code">将摄像头对准二维码</string>
+    <string name="camera_unavailable">此设备无法使用相机。</string>
+    <string name="scanned_text">扫描到的文字</string>
+</resources>

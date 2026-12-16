@@ -3,24 +3,15 @@ package app.eddy.browser.browser
 import app.eddy.browser.R
 import app.eddy.browser.util.plural
 import app.eddy.browser.util.str
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,7 +32,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.NorthWest
-import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentPaste
@@ -50,8 +40,6 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.RemoveModerator
@@ -86,10 +74,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import app.eddy.browser.ui.animation.effectSpring
-import app.eddy.browser.ui.animation.rememberHaptics
 import app.eddy.browser.ui.animation.spatialSpring
 import app.eddy.browser.ui.components.SiteIcon
 import app.eddy.browser.ui.components.EddyIconButton
@@ -107,16 +93,12 @@ private val PillShape = RoundedCornerShape(26.dp)
 fun BrowserBar(
     settings: app.eddy.browser.data.models.Settings,
     tab: BrowserTab?,
-    tabCount: Int,
     compact: Boolean,
     onBack: () -> Unit,
     onEdit: () -> Unit,
     onExpand: () -> Unit,
     onSiteInfo: () -> Unit,
     onStop: () -> Unit,
-    onNewTab: () -> Unit,
-    onTabs: () -> Unit,
-    onMenu: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val height by animateDpAsState(if (compact) Dimens.omniboxHeightCompact else Dimens.omniboxHeight, spatialSpring(), label = "barHeight")
@@ -172,9 +154,6 @@ fun BrowserBar(
                         // Only shown while loading; reload lives in the menu and pull-to-refresh.
                         if (tab?.isLoading == true) EddyIconButton(Icons.Rounded.Close, str(R.string.stop_loading), onStop)
                     }
-                    if (settings.showNewTabButton) EddyIconButton(Icons.Rounded.Add, str(R.string.new_tab), onNewTab)
-                    TabCountButton(tabCount, tab?.incognito == true, onTabs)
-                    EddyIconButton(Icons.Rounded.MoreVert, str(R.string.menu), onMenu)
                 }
             }
         }
@@ -222,32 +201,6 @@ private fun BlockedBadge(count: Int, off: Boolean, onClick: () -> Unit) {
         } else {
             Icon(Icons.Rounded.Shield, plural(R.plurals.requests_blocked, count), Modifier.size(16.dp), tint = tint)
             if (count > 0) Text(if (count > 99) "99+" else "$count", Modifier.padding(start = 3.dp), style = MaterialTheme.typography.labelSmall, color = tint)
-        }
-    }
-}
-
-@Composable
-private fun TabCountButton(count: Int, incognito: Boolean, onClick: () -> Unit) {
-    val haptics = rememberHaptics()
-    val slide = spatialSpring<IntOffset>()
-    val fade = effectSpring<Float>()
-    Box(
-        Modifier.size(Dimens.touchTarget).clip(CircleShape)
-            .clickable(role = Role.Button, onClickLabel = str(R.string.open_tab_switcher)) { haptics.tick(); onClick() }
-            .semantics { contentDescription = plural(R.plurals.tab_count, count) },
-        contentAlignment = Alignment.Center,
-    ) {
-        Box(
-            Modifier.size(26.dp).border(2.dp, if (incognito) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurface, RoundedCornerShape(8.dp)),
-            contentAlignment = Alignment.Center,
-        ) {
-            AnimatedContent(
-                count,
-                transitionSpec = { (slideInVertically(slide) { it } + fadeIn(fade)) togetherWith (slideOutVertically(slide) { -it } + fadeOut(fade)) },
-                label = "tabCount",
-            ) { n ->
-                Text(if (n > 99) ":D" else "$n", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
-            }
         }
     }
 }

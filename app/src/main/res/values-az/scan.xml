@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan_qr_code">QR kodu skan et</string>
+    <string name="scan_needs_camera">Eddy QR kodları skan etmək üçün kamera tələb edir.</string>
+    <string name="grant_camera_access">Kameraya icazə ver</string>
+    <string name="point_the_camera_at_a_qr_code">Kameranı QR koda yönəldin</string>
+    <string name="camera_unavailable">Bu cihazda kamera mövcud deyil.</string>
+    <string name="scanned_text">Skan edilmiş mətn</string>
+</resources>

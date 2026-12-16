@@ -373,7 +373,7 @@ private fun LookPicker(vm: BrowserViewModel, s: Settings) {
             }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            s.allEngines.filter { it.builtIn && it.id != "searxng" }.take(5).forEach { engine ->
+            s.allEngines.filter { it.builtIn && it.id != "searxng" }.forEach { engine ->
                 val on = s.searchEngineId == engine.id
                 Surface(
                     onClick = { vm.launchSettings { it.copy(searchEngineId = engine.id) } },

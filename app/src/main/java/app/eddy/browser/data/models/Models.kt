@@ -165,6 +165,14 @@ object SearchEngines {
             "https://api.bing.com/osjson.aspx?query=%s", true,
         ),
         SearchEngine(
+            "baidu", "百度", "https://www.baidu.com/s?wd=%s",
+            null, true,
+        ),
+        SearchEngine(
+            "sogou", "搜狗", "https://www.sogou.com/web?query=%s",
+            null, true,
+        ),
+        SearchEngine(
             "ecosia", "Ecosia", "https://www.ecosia.org/search?q=%s",
             "https://ac.ecosia.org/?q=%s&type=list", true,
         ),

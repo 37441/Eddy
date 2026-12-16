@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan_qr_code">Сканировать QR-код</string>
+    <string name="scan_needs_camera">Eddy нужен доступ к камере, чтобы сканировать QR-коды.</string>
+    <string name="grant_camera_access">Разрешить камеру</string>
+    <string name="point_the_camera_at_a_qr_code">Наведите камеру на QR-код</string>
+    <string name="camera_unavailable">Камера недоступна на этом устройстве.</string>
+    <string name="scanned_text">Отсканированный текст</string>
+</resources>
