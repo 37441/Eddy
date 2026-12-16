@@ -1,0 +1,237 @@
+From e1d9b9ab10299bb04568fb3f13f405547334007e Mon Sep 17 00:00:00 2001
+From: 37441 <317748962+37441@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 07:55:18 +0800
+Subject: [PATCH] Translate the user script strings into the remaining locales
+
+Lint's MissingTranslation check failed the debug build: the 24 new
+userscript strings only existed in values/ and values-zh-rCN/.
+---
+ .../app/eddy/browser/settings/SettingsPage.kt |  2 +-
+ app/src/main/res/values-az/userscripts.xml    | 27 +++++++++++++++++++
+ app/src/main/res/values-de/userscripts.xml    | 27 +++++++++++++++++++
+ app/src/main/res/values-es/userscripts.xml    | 27 +++++++++++++++++++
+ app/src/main/res/values-fr/userscripts.xml    | 27 +++++++++++++++++++
+ .../main/res/values-pt-rBR/userscripts.xml    | 27 +++++++++++++++++++
+ app/src/main/res/values-ru/userscripts.xml    | 27 +++++++++++++++++++
+ 7 files changed, 163 insertions(+), 1 deletion(-)
+ create mode 100644 app/src/main/res/values-az/userscripts.xml
+ create mode 100644 app/src/main/res/values-de/userscripts.xml
+ create mode 100644 app/src/main/res/values-es/userscripts.xml
+ create mode 100644 app/src/main/res/values-fr/userscripts.xml
+ create mode 100644 app/src/main/res/values-pt-rBR/userscripts.xml
+ create mode 100644 app/src/main/res/values-ru/userscripts.xml
+
+diff --git a/app/src/main/java/app/eddy/browser/settings/SettingsPage.kt b/app/src/main/java/app/eddy/browser/settings/SettingsPage.kt
+index cfd957a..2322913 100644
+--- a/app/src/main/java/app/eddy/browser/settings/SettingsPage.kt
++++ b/app/src/main/java/app/eddy/browser/settings/SettingsPage.kt
+@@ -1,7 +1,7 @@
+ package app.eddy.browser.settings
+ 
+-import app.eddy.browser.util.str
+ import app.eddy.browser.R
++import app.eddy.browser.util.str
+ import androidx.annotation.StringRes
+ 
+ /** Destinations inside the settings screen; the root list is the empty back stack. */
+diff --git a/app/src/main/res/values-az/userscripts.xml b/app/src/main/res/values-az/userscripts.xml
+new file mode 100644
+index 0000000..f45da34
+--- /dev/null
++++ b/app/src/main/res/values-az/userscripts.xml
+@@ -0,0 +1,27 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="user_scripts">İstifadəçi skriptləri</string>
++    <string name="user_scripts_summary">Səhifələri dəyişmək üçün kataloqdan skript quraşdırın</string>
++    <string name="catalog">Kataloq</string>
++    <string name="installed">Quraşdırılmış</string>
++    <string name="install">Quraşdır</string>
++    <string name="installed_marker">Quraşdırılıb</string>
++    <string name="refresh">Yenilə</string>
++    <string name="refresh_catalog">Kataloqu yenilə</string>
++    <string name="search_scripts">Skript axtar</string>
++    <string name="catalog_unavailable">Kataloq əlçatan deyil</string>
++    <string name="showing_the_saved_copy">Bu cihazda saxlanılmış surət göstərilir.</string>
++    <string name="no_scripts_match">Uyğun skript yoxdur</string>
++    <string name="no_scripts_installed">Quraşdırılmış skript yoxdur</string>
++    <string name="install_one_from_the_catalog">Kataloq bölməsindən birini quraşdırın.</string>
++    <string name="remove_user_script">Skripti sil</string>
++    <string name="this_deletes_the_script_from_eddy">Bu, “%1$s” skriptini Eddy-dən siləcək.</string>
++    <string name="user_scripts_run_only_on_pages_they_match">Skriptlər yalnız metadata blokunda bildirdikləri səhifələrdə işləyir.</string>
++    <string name="every_page">Bütün səhifələr</string>
++    <string name="all">Hamısı</string>
++    <string name="actions">Əməliyyatlar</string>
++    <string name="script_installed">Skript quraşdırıldı</string>
++    <string name="script_removed">Skript silindi</string>
++    <string name="could_not_install_script">Skript quraşdırıla bilmədi</string>
++    <string name="script_download_failed">Skript endirilə bilmədi</string>
++</resources>
+diff --git a/app/src/main/res/values-de/userscripts.xml b/app/src/main/res/values-de/userscripts.xml
+new file mode 100644
+index 0000000..61233be
+--- /dev/null
++++ b/app/src/main/res/values-de/userscripts.xml
+@@ -0,0 +1,27 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="user_scripts">Benutzerskripte</string>
++    <string name="user_scripts_summary">Skripte aus dem Katalog installieren, um Seiten zu verändern</string>
++    <string name="catalog">Katalog</string>
++    <string name="installed">Installiert</string>
++    <string name="install">Installieren</string>
++    <string name="installed_marker">Installiert</string>
++    <string name="refresh">Aktualisieren</string>
++    <string name="refresh_catalog">Katalog aktualisieren</string>
++    <string name="search_scripts">Skripte suchen</string>
++    <string name="catalog_unavailable">Katalog nicht verfügbar</string>
++    <string name="showing_the_saved_copy">Die auf diesem Gerät gespeicherte Kopie wird angezeigt.</string>
++    <string name="no_scripts_match">Keine Skripte gefunden</string>
++    <string name="no_scripts_installed">Keine Skripte installiert</string>
++    <string name="install_one_from_the_catalog">Installiere eines aus dem Katalog-Tab.</string>
++    <string name="remove_user_script">Skript entfernen</string>
++    <string name="this_deletes_the_script_from_eddy">Dadurch wird „%1$s“ aus Eddy gelöscht.</string>
++    <string name="user_scripts_run_only_on_pages_they_match">Skripte laufen nur auf Seiten, die sie in ihrem Metadatenblock angeben.</string>
++    <string name="every_page">Jede Seite</string>
++    <string name="all">Alle</string>
++    <string name="actions">Aktionen</string>
++    <string name="script_installed">Skript installiert</string>
++    <string name="script_removed">Skript entfernt</string>
++    <string name="could_not_install_script">Skript konnte nicht installiert werden</string>
++    <string name="script_download_failed">Skript konnte nicht heruntergeladen werden</string>
++</resources>
+diff --git a/app/src/main/res/values-es/userscripts.xml b/app/src/main/res/values-es/userscripts.xml
+new file mode 100644
+index 0000000..9167169
+--- /dev/null
++++ b/app/src/main/res/values-es/userscripts.xml
+@@ -0,0 +1,27 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="user_scripts">Scripts de usuario</string>
++    <string name="user_scripts_summary">Instala scripts del catálogo para modificar páginas</string>
++    <string name="catalog">Catálogo</string>
++    <string name="installed">Instalados</string>
++    <string name="install">Instalar</string>
++    <string name="installed_marker">Instalado</string>
++    <string name="refresh">Actualizar</string>
++    <string name="refresh_catalog">Actualizar catálogo</string>
++    <string name="search_scripts">Buscar scripts</string>
++    <string name="catalog_unavailable">Catálogo no disponible</string>
++    <string name="showing_the_saved_copy">Mostrando la copia guardada en este dispositivo.</string>
++    <string name="no_scripts_match">Ningún script coincide</string>
++    <string name="no_scripts_installed">No hay scripts instalados</string>
++    <string name="install_one_from_the_catalog">Instala uno desde la pestaña Catálogo.</string>
++    <string name="remove_user_script">Eliminar script</string>
++    <string name="this_deletes_the_script_from_eddy">Esto elimina «%1$s» de Eddy.</string>
++    <string name="user_scripts_run_only_on_pages_they_match">Los scripts solo se ejecutan en las páginas que declaran en su bloque de metadatos.</string>
++    <string name="every_page">Todas las páginas</string>
++    <string name="all">Todos</string>
++    <string name="actions">Acciones</string>
++    <string name="script_installed">Script instalado</string>
++    <string name="script_removed">Script eliminado</string>
++    <string name="could_not_install_script">No se pudo instalar el script</string>
++    <string name="script_download_failed">No se pudo descargar el script</string>
++</resources>
+diff --git a/app/src/main/res/values-fr/userscripts.xml b/app/src/main/res/values-fr/userscripts.xml
+new file mode 100644
+index 0000000..523c949
+--- /dev/null
++++ b/app/src/main/res/values-fr/userscripts.xml
+@@ -0,0 +1,27 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="user_scripts">Scripts utilisateur</string>
++    <string name="user_scripts_summary">Installez des scripts depuis le catalogue pour modifier les pages</string>
++    <string name="catalog">Catalogue</string>
++    <string name="installed">Installés</string>
++    <string name="install">Installer</string>
++    <string name="installed_marker">Installé</string>
++    <string name="refresh">Actualiser</string>
++    <string name="refresh_catalog">Actualiser le catalogue</string>
++    <string name="search_scripts">Rechercher des scripts</string>
++    <string name="catalog_unavailable">Catalogue indisponible</string>
++    <string name="showing_the_saved_copy">Affichage de la copie enregistrée sur cet appareil.</string>
++    <string name="no_scripts_match">Aucun script ne correspond</string>
++    <string name="no_scripts_installed">Aucun script installé</string>
++    <string name="install_one_from_the_catalog">Installez-en un depuis l’onglet Catalogue.</string>
++    <string name="remove_user_script">Supprimer le script</string>
++    <string name="this_deletes_the_script_from_eddy">Cela supprime « %1$s » d’Eddy.</string>
++    <string name="user_scripts_run_only_on_pages_they_match">Les scripts ne s’exécutent que sur les pages déclarées dans leur bloc de métadonnées.</string>
++    <string name="every_page">Toutes les pages</string>
++    <string name="all">Tous</string>
++    <string name="actions">Actions</string>
++    <string name="script_installed">Script installé</string>
++    <string name="script_removed">Script supprimé</string>
++    <string name="could_not_install_script">Impossible d’installer le script</string>
++    <string name="script_download_failed">Impossible de télécharger le script</string>
++</resources>
+diff --git a/app/src/main/res/values-pt-rBR/userscripts.xml b/app/src/main/res/values-pt-rBR/userscripts.xml
+new file mode 100644
+index 0000000..14f316f
+--- /dev/null
++++ b/app/src/main/res/values-pt-rBR/userscripts.xml
+@@ -0,0 +1,27 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="user_scripts">Scripts de usuário</string>
++    <string name="user_scripts_summary">Instale scripts do catálogo para alterar páginas</string>
++    <string name="catalog">Catálogo</string>
++    <string name="installed">Instalados</string>
++    <string name="install">Instalar</string>
++    <string name="installed_marker">Instalado</string>
++    <string name="refresh">Atualizar</string>
++    <string name="refresh_catalog">Atualizar catálogo</string>
++    <string name="search_scripts">Pesquisar scripts</string>
++    <string name="catalog_unavailable">Catálogo indisponível</string>
++    <string name="showing_the_saved_copy">Mostrando a cópia salva neste dispositivo.</string>
++    <string name="no_scripts_match">Nenhum script corresponde</string>
++    <string name="no_scripts_installed">Nenhum script instalado</string>
++    <string name="install_one_from_the_catalog">Instale um na aba Catálogo.</string>
++    <string name="remove_user_script">Remover script</string>
++    <string name="this_deletes_the_script_from_eddy">Isso exclui “%1$s” do Eddy.</string>
++    <string name="user_scripts_run_only_on_pages_they_match">Os scripts só são executados nas páginas declaradas no bloco de metadados.</string>
++    <string name="every_page">Todas as páginas</string>
++    <string name="all">Todos</string>
++    <string name="actions">Ações</string>
++    <string name="script_installed">Script instalado</string>
++    <string name="script_removed">Script removido</string>
++    <string name="could_not_install_script">Não foi possível instalar o script</string>
++    <string name="script_download_failed">Não foi possível baixar o script</string>
++</resources>
+diff --git a/app/src/main/res/values-ru/userscripts.xml b/app/src/main/res/values-ru/userscripts.xml
+new file mode 100644
+index 0000000..d320268
+--- /dev/null
++++ b/app/src/main/res/values-ru/userscripts.xml
+@@ -0,0 +1,27 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="user_scripts">Пользовательские скрипты</string>
++    <string name="user_scripts_summary">Устанавливайте скрипты из каталога, чтобы изменять страницы</string>
++    <string name="catalog">Каталог</string>
++    <string name="installed">Установленные</string>
++    <string name="install">Установить</string>
++    <string name="installed_marker">Установлен</string>
++    <string name="refresh">Обновить</string>
++    <string name="refresh_catalog">Обновить каталог</string>
++    <string name="search_scripts">Поиск скриптов</string>
++    <string name="catalog_unavailable">Каталог недоступен</string>
++    <string name="showing_the_saved_copy">Показана копия, сохранённая на этом устройстве.</string>
++    <string name="no_scripts_match">Подходящих скриптов нет</string>
++    <string name="no_scripts_installed">Скрипты не установлены</string>
++    <string name="install_one_from_the_catalog">Установите скрипт на вкладке «Каталог».</string>
++    <string name="remove_user_script">Удалить скрипт</string>
++    <string name="this_deletes_the_script_from_eddy">Это удалит «%1$s» из Eddy.</string>
++    <string name="user_scripts_run_only_on_pages_they_match">Скрипты запускаются только на страницах, указанных в их блоке метаданных.</string>
++    <string name="every_page">Все страницы</string>
++    <string name="all">Все</string>
++    <string name="actions">Действия</string>
++    <string name="script_installed">Скрипт установлен</string>
++    <string name="script_removed">Скрипт удалён</string>
++    <string name="could_not_install_script">Не удалось установить скрипт</string>
++    <string name="script_download_failed">Не удалось скачать скрипт</string>
++</resources>
+-- 
+2.43.0
+
