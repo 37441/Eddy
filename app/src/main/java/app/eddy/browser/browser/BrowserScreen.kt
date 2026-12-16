@@ -21,17 +21,13 @@ import android.view.WindowManager
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.animation.core.snap
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
@@ -56,9 +52,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.Snackbar
@@ -130,8 +124,6 @@ import app.eddy.browser.userscripts.ScriptRepositoryScreen
 import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.height
-import androidx.compose.runtime.mutableStateOf
 
 /** Root composable: theme, the browsing page, full-screen overlays, sheets and prompts. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -230,22 +222,8 @@ fun BrowserRoot(vm: BrowserViewModel) {
                     OnboardingScreen(vm, settings)
                 }
 
-                // One-time announcement, held back until the welcome tour is out of the way.
-                if (settings.onboardingCompleted && !settings.discordAnnounced) {
-                    val dismiss = { vm.launchSettings { it.copy(discordAnnounced = true) } }
-                    AlertDialog(
-                        onDismissRequest = dismiss,
-                        title = { Text(str(R.string.discord_title)) },
-                        text = { Text(str(R.string.discord_message)) },
-                        confirmButton = {
-                            TextButton(onClick = { dismiss(); vm.openInNewTab(DiscordInvite) }) { Text(str(R.string.discord_join)) }
-                        },
-                        dismissButton = { TextButton(onClick = dismiss) { Text(str(R.string.not_now)) } },
-                    )
-                }
-
-                // Once per update, after the tour and the Discord announcement. Fresh installs are marked seen when the tour ends.
-                if (settings.onboardingCompleted && settings.discordAnnounced && settings.changelogSeen < BuildConfig.VERSION_CODE) {
+                // Once per update, after the welcome tour. Fresh installs are marked seen when the tour ends.
+                if (settings.onboardingCompleted && settings.changelogSeen < BuildConfig.VERSION_CODE) {
                     // Stays null offline or when GitHub has no changelog for this build; the next launch tries again.
                     val notes by produceState<String?>(null) { value = fetchChangelog() }
                     notes?.let { text ->
@@ -294,7 +272,6 @@ fun BrowserRoot(vm: BrowserViewModel) {
     }
 }
 
-private const val DiscordInvite = "https://discord.gg/Q5NXwwwDph"
 
 /**
  * The same per-versionCode notes F-Droid shows, read from the repo so they need no extra release step. Tries the
@@ -415,6 +392,19 @@ private fun BrowserPage(vm: BrowserViewModel, settings: Settings, tab: BrowserTa
                 SaveLoginLayer(vm, tab, atTop, Modifier.align(if (atTop) Alignment.TopCenter else Alignment.BottomCenter))
             }
             if (!atTop) Chrome(vm, tab, settings, atTop = false, hidden = imeVisible && !vm.editing, swipe = tabSwipe)
+            // The fixed bottom bar sits under the toolbar and above the system navigation bar.
+            BottomBar(
+                canGoBack = tab?.canGoBack == true,
+                canForward = tab?.canGoForward == true,
+                tabCount = vm.tabs.tabs.count { it.incognito == (tab?.incognito == true) },
+                onBack = vm::goBack,
+                onForward = vm::goForward,
+                onHome = vm::goHome,
+                onTabs = vm::openTabSwitcher,
+                onMenu = { vm.menuVisible = true },
+                // The bottom toolbar above already pads for the system navigation bar.
+                insets = atTop,
+            )
         }
 
         AnimatedVisibility(vm.editing, enter = fadeIn(effectSpring()), exit = fadeOut(effectSpring())) {

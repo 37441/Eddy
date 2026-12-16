@@ -42,7 +42,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.DropdownMenu
@@ -71,7 +71,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.eddy.browser.browser.BrowserViewModel
 import app.eddy.browser.browser.Screen
-import app.eddy.browser.settings.SettingsPage
 import app.eddy.browser.ui.components.EddyIconButton
 import app.eddy.browser.data.database.SiteVisit
 import app.eddy.browser.data.models.HomeDensity
@@ -81,7 +80,6 @@ import app.eddy.browser.ui.animation.entrance
 import app.eddy.browser.ui.components.SiteIcon
 import app.eddy.browser.ui.theme.Dimens
 import app.eddy.browser.ui.theme.LocalReducedMotion
-import app.eddy.browser.util.UrlUtils
 import java.util.UUID
 
 /** New-tab page: lots of air, one big search field, shortcuts, and what you visit most. */
@@ -157,10 +155,9 @@ fun HomeScreen(
             }
         }
         if (!incognito) EddyIconButton(
-            Icons.Rounded.Tune, str(R.string.customize),
+            Icons.Rounded.Settings, str(R.string.settings),
             {
                 vm.settingsStack.clear()
-                vm.settingsStack.addAll(listOf(SettingsPage.APPEARANCE, SettingsPage.START_PAGE))
                 vm.screen = Screen.SETTINGS
             },
             Modifier.align(Alignment.TopEnd).padding(contentPadding).padding(8.dp),

@@ -32,7 +32,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material.icons.rounded.Info
@@ -41,18 +40,13 @@ import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.SystemUpdate
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.TextButton
-import androidx.compose.material.icons.rounded.Tab
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material.icons.rounded.Tab
 import app.eddy.browser.ui.theme.Dimens
 import androidx.compose.ui.Alignment
-import androidx.compose.material3.Icon
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -64,12 +58,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.material.icons.rounded.Language
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
@@ -137,7 +128,6 @@ fun SettingsScreen(vm: BrowserViewModel, settings: Settings) {
                     SettingsPage.CLEAR_BROWSING_DATA -> ClearBrowsingDataSettings(vm, settings)
                     SettingsPage.SEARCH_ENGINES -> SearchSettings(vm, settings)
                     SettingsPage.ABOUT -> AboutSettings(vm)
-                    SettingsPage.SUPPORT -> SupportSettings()
                     SettingsPage.PRIVACY_POLICY -> PrivacyPolicyPage()
                     SettingsPage.TERMS -> TermsPage()
                 }
@@ -179,8 +169,6 @@ private fun RootPage(vm: BrowserViewModel, searching: Boolean, query: String, on
     }
     SettingsGroup {
         NavRow(str(R.string.about_eddy), { open(SettingsPage.ABOUT) }, str(R.string.version_and_default_browser), Icons.Rounded.Info)
-        GroupDivider()
-        NavRow(str(R.string.support), { open(SettingsPage.SUPPORT) }, str(R.string.send_feedback_or_report_a_bug), Icons.Rounded.Email)
     }
     SettingsGroup(str(R.string.legal)) {
         NavRow(str(R.string.privacy_policy), { open(SettingsPage.PRIVACY_POLICY) }, str(R.string.what_eddy_stores_and_what_it_sends), Icons.Rounded.PrivacyTip)
@@ -315,32 +303,10 @@ private fun AboutSettings(vm: BrowserViewModel) {
     // The choice is made in a system screen, so re-check whenever we come back to the foreground.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { isDefault = held() }
     val requestRole = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { isDefault = held() }
-    val scope = rememberCoroutineScope()
-    val byStore = remember { updatedByStore(context) }
-    var checking by remember { mutableStateOf(false) }
-    var updateStatus by remember { mutableStateOf<String?>(null) }
-    var release by remember { mutableStateOf<Release?>(null) }
 
-    AboutHeader(vm::openInNewTab)
+    AboutHeader()
     SettingsGroup {
         ActionRow(str(R.string.replay_welcome_tour), vm::replayOnboarding, str(R.string.walk_through_eddy_s_setup_again))
-        if (!byStore) {
-            GroupDivider()
-            ActionRow(str(R.string.check_for_updates), {
-                if (!checking) {
-                    checking = true
-                    scope.launch {
-                        val r = fetchLatestRelease()
-                        checking = false
-                        updateStatus = when {
-                            r == null -> str(R.string.could_not_check_for_updates)
-                            isNewerVersion(r.version, BuildConfig.VERSION_NAME) -> { release = r; str(R.string.version_available, r.version) }
-                            else -> str(R.string.eddy_is_up_to_date)
-                        }
-                    }
-                }
-            }, if (checking) str(R.string.checking) else updateStatus ?: str(R.string.version, BuildConfig.VERSION_NAME), Icons.Rounded.SystemUpdate)
-        }
         GroupDivider()
         if (isDefault) {
             ActionRow(str(R.string.default_browser), {}, str(R.string.eddy_is_your_default_browser), Icons.Rounded.CheckCircle)
@@ -357,24 +323,11 @@ private fun AboutSettings(vm: BrowserViewModel) {
     SettingsFootnote(
         str(R.string.eddy_has_no_advertising_analytics_or_tra),
     )
-    release?.let { r ->
-        AlertDialog(
-            onDismissRequest = { release = null },
-            title = { Text(str(R.string.version_available, r.version)) },
-            text = { Text(r.notes.ifEmpty { str(R.string.no_release_notes) }, Modifier.verticalScroll(rememberScrollState())) },
-            // The release page lists the signed APK; Android refuses it unless it carries the same signature as this install.
-            confirmButton = { TextButton(onClick = { release = null; vm.openInNewTab(r.url) }) { Text(str(R.string.download)) } },
-            dismissButton = { TextButton(onClick = { release = null }) { Text(str(R.string.not_now)) } },
-        )
-    }
 }
 
-private const val REPO_URL = "https://github.com/arcbaseproject/Eddy"
-private const val SITE_URL = "https://eddybrowser.xyz"
-
-/** App icon, name and version, with links to the website and the source code. */
+/** App icon, name and version. */
 @Composable
-private fun AboutHeader(open: (String) -> Unit) {
+private fun AboutHeader() {
     Column(Modifier.fillMaxWidth().padding(horizontal = Dimens.gutter, vertical = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         // The adaptive-icon foreground is drawn on a 108dp canvas with a 72dp safe zone, so it is oversized and clipped.
         Box(Modifier.size(96.dp).clip(RoundedCornerShape(32.dp)).background(colorResource(R.color.icon_bg)), contentAlignment = Alignment.Center) {
@@ -393,16 +346,12 @@ private fun AboutHeader(open: (String) -> Unit) {
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
         )
-        Row(Modifier.padding(top = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilledTonalButton({ open(SITE_URL) }) {
-                Icon(Icons.Rounded.Language, null, Modifier.size(18.dp))
-                Text(str(R.string.website), Modifier.padding(start = 8.dp))
-            }
-            FilledTonalButton({ open(REPO_URL) }) {
-                Icon(painterResource(R.drawable.ic_github), null, Modifier.size(18.dp))
-                Text(str(R.string.github), Modifier.padding(start = 8.dp))
-            }
-        }
+        Text(
+            str(R.string.about_tagline),
+            Modifier.padding(top = 12.dp),
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 

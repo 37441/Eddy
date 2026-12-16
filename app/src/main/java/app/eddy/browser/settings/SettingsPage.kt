@@ -18,7 +18,6 @@ enum class SettingsPage(@StringRes private val titleRes: Int) {
     CLEAR_BROWSING_DATA(R.string.clear_browsing_data),
     SEARCH_ENGINES(R.string.search_engines),
     ABOUT(R.string.about),
-    SUPPORT(R.string.support),
     PRIVACY_POLICY(R.string.privacy_policy),
     TERMS(R.string.terms_of_service);
 

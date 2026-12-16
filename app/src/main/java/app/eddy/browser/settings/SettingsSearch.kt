@@ -77,14 +77,11 @@ internal val settingsIndex = listOf(
     SettingEntry(R.string.clear_when_i_leave, listOf(PRIVACY, CLEAR_BROWSING_DATA), "clear on exit quit delete data swipe recents"),
     SettingEntry(R.string.app_logs, listOf(ADVANCED), "logcat debug crash bug report"),
     SettingEntry(R.string.reset_all_settings, listOf(ADVANCED), "defaults restore"),
-    SettingEntry(R.string.check_for_updates, listOf(ABOUT), "update new version release download apk"),
     SettingEntry(R.string.export_settings, listOf(ADVANCED), "backup save file json transfer"),
     SettingEntry(R.string.import_settings, listOf(ADVANCED), "backup restore file json transfer"),
 
-    SettingEntry(R.string.github, listOf(ABOUT), "version build about source code website"),
     SettingEntry(R.string.replay_welcome_tour, listOf(ABOUT), "onboarding intro"),
     SettingEntry(R.string.make_eddy_your_default_browser, listOf(ABOUT), "default browser role"),
-    SettingEntry(R.string.support, listOf(SUPPORT), "feedback contact help bug report email"),
     SettingEntry(R.string.privacy_policy, listOf(PRIVACY_POLICY), "legal data"),
     SettingEntry(R.string.terms_of_service, listOf(TERMS), "legal tos"),
 )
