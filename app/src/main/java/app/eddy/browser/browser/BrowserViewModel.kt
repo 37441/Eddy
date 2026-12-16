@@ -61,6 +61,7 @@ import app.eddy.browser.settings.SettingsPage
 import app.eddy.browser.userscripts.InstalledScript
 import app.eddy.browser.userscripts.RepoScript
 import app.eddy.browser.userscripts.UserScriptEngine
+import app.eddy.browser.userscripts.UserScriptBridge
 import app.eddy.browser.userscripts.UserScriptStore
 import app.eddy.browser.userscripts.catalogLanguageTag
 import app.eddy.browser.util.UrlUtils
@@ -956,10 +957,10 @@ class BrowserViewModel(private val app: Application) : AndroidViewModel(app), Br
     // ---- user scripts ---------------------------------------------------------------------
 
     /** Wrapped source of every enabled script whose @match covers [url]; the factory injects these at document start. */
-    override fun userScriptSources(url: String): List<String> =
+    override fun userScriptSources(url: String, token: String?): List<String> =
         userScripts.scripts.value
             .filter { it.enabled && UserScriptStore.matches(it.matches, url) }
-            .map { UserScriptEngine.wrap(it) }
+            .map { UserScriptEngine.wrap(it, UserScriptBridge.NAME, token) }
 
     /** Loads the catalog unless it is already in memory or a fetch is running. */
     fun ensureScriptCatalogLoaded(force: Boolean = false) {
@@ -1025,7 +1026,9 @@ class BrowserViewModel(private val app: Application) : AndroidViewModel(app), Br
                 val url = tab.url
                 val matching = scripts.filter { UserScriptStore.matches(it.matches, url) }
                 if (matching.isEmpty()) return@forEach
-                matching.forEach { script -> view.evaluateJavascript(UserScriptEngine.wrap(script), null) }
+                matching.forEach { script ->
+                    view.evaluateJavascript(UserScriptEngine.wrap(script, UserScriptBridge.NAME, view.gmBridge?.token), null)
+                }
             }
         }
     }

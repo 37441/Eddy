@@ -24,6 +24,8 @@ class EddyWebView(private val ctx: MutableContextWrapper) : WebView(ctx) {
     var youtubeScript: ScriptHandler? = null
     /** Start-up handlers for user scripts installed for the page's origin; replaced on every navigation. */
     var userScripts: List<ScriptHandler> = emptyList()
+    /** Holds the GM bridge so its coroutine scope can be cancelled with the tab. */
+    var gmBridge: app.eddy.browser.userscripts.UserScriptBridge? = null
     var incognito = false
     /** Uptime of the last tap or key press, the native side of "user activation" for bridges a page could call directly. */
     var lastInteraction = 0L

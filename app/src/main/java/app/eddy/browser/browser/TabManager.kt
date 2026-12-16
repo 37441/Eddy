@@ -330,6 +330,9 @@ class TabManager(
         factory().cancelPrerender(view)
         (view.parent as? ViewGroup)?.removeView(view)
         view.stopLoading()
+        // Cancels any in-flight GM_xmlhttpRequest before the WebView goes away.
+        runCatching { view.gmBridge?.dispose() }
+        view.gmBridge = null
         view.destroy()
     }
 

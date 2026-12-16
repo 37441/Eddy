@@ -167,13 +167,38 @@ object UserScriptEngine {
      * Wraps user code so that it cannot see the page's variables, gets the Greasemonkey globals, and can
      * report errors back through `console`. The IIFE is deliberate: top-level `let` in a page would clash.
      */
-    fun wrap(script: InstalledScript): String = buildString {
+    fun wrap(script: InstalledScript, bridgeName: String? = null, token: String? = null): String = buildString {
+        // Names must be valid JS identifiers and unique per script: hashCode() can be negative, and two
+        // different ids can collide, so use the digest instead.
+        val suffix = UserScriptBridge.digestOf(script.id).take(16)
+        val binding = "eddyGm$suffix"
         append("(function(){try{\n")
-        append("var GM_info={script:{name:${js(script.name)},description:${js(script.description)}}};\n")
         append("var unsafeWindow=window;\n")
+        // The preamble returns the script's own GM_* bindings; destructuring them into this IIFE keeps two
+        // scripts on the same page from overwriting each other's GM globals and storage namespace.
+        append("var $binding=")
+        append(GmApi.preamble(script, bridgeName, token))
+        append(";\n")
+        append("var GM_info=$binding.info, GM=$binding.api;\n")
+        append("var GM_getValue=$binding.getValue, GM_setValue=$binding.setValue, GM_deleteValue=$binding.deleteValue;\n")
+        append("var GM_listValues=$binding.listValues, GM_addStyle=$binding.addStyle, GM_log=$binding.log;\n")
+        append("var GM_xmlhttpRequest=$binding.xmlhttpRequest;\n")
+        // Everything is injected at document-start, so @run-at is honoured here: a script that expects the
+        // DOM (document-end/idle) would otherwise query elements that do not exist yet and silently do nothing.
+        // The deferred body gets a name unique to this script so it cannot collide with a script's own globals.
+        val body = "__eddyRun$suffix"
+        val gated = when (script.runAt) {
+            InstalledScript.RUN_AT_END -> "if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',$body,{once:true});}else{$body();}"
+            InstalledScript.RUN_AT_IDLE -> "if(document.readyState==='complete'){setTimeout($body,0);}else{window.addEventListener('load',$body,{once:true});}"
+            else -> null
+        }
+        if (gated != null) append("function $body(){\n")
         append(script.code)
-        append("\n}catch(e){console.error('[Eddy userscript] '+${js(script.name)},e);}})();")
+        append("\n")
+        if (gated != null) append("}\n$gated\n")
+        append("}catch(e){console.error('[Eddy userscript] '+${js(script.name)},e);}})();")
     }
 
-    private fun js(s: String): String = "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", " ") + "\""
+    private fun js(s: String): String =
+        "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", " ").replace("\r", " ") + "\""
 }

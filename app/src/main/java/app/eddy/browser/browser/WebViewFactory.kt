@@ -1,7 +1,5 @@
 package app.eddy.browser.browser
 
-import app.eddy.browser.R
-import app.eddy.browser.util.str
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.MutableContextWrapper
@@ -27,6 +25,7 @@ import app.eddy.browser.data.models.CookieMode
 import app.eddy.browser.data.models.Settings
 import app.eddy.browser.data.models.UserAgentMode
 import app.eddy.browser.util.UrlUtils
+import app.eddy.browser.userscripts.UserScriptBridge
 import java.util.concurrent.ConcurrentHashMap
 
 /** Builds and configures WebViews. All per-tab and per-site policy is applied here in one place. */
@@ -130,6 +129,11 @@ class WebViewFactory(private val appContext: Context, private val host: BrowserH
 
         val client = EddyWebViewClient(tab, host, this)
         view.webViewClient = client
+        // Lets user scripts reach cross-origin URLs; the page itself never sees this object. The cookie
+        // provider keeps a script's request inside the same session the page is already logged into.
+        view.gmBridge = UserScriptBridge.attach(view) { url ->
+            runCatching { cookieManager(tab.incognito).getCookie(url) }.getOrNull()
+        }
         view.webChromeClient = EddyChromeClient(tab, host)
         view.setDownloadListener { url, ua, disposition, mime, length ->
             host.startDownload(tab, url, ua, disposition, mime, length)
@@ -239,7 +243,7 @@ class WebViewFactory(private val appContext: Context, private val host: BrowserH
         view.userScripts = emptyList()
         if (view.incognito) return
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return
-        val sources = host.userScriptSources(url)
+        val sources = host.userScriptSources(url, view.gmBridge?.token)
         if (sources.isEmpty()) return
         view.userScripts = sources.mapNotNull { source ->
             runCatching { WebViewCompat.addDocumentStartJavaScript(view, source, setOf("*")) }.getOrNull()

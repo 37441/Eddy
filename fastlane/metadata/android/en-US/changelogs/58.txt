@@ -1,0 +1,5 @@
+* User scripts can make cross-origin requests again: GM_xmlhttpRequest now runs natively and carries the cookies of the page the script runs on.
+* A script no longer overwrites the stored values of another script running on the same page.
+* Scripts that ask for document-end or document-idle now run after the page is parsed instead of too early.
+* GM_info reports the script's real name, description and id.
+* Only http and https URLs are fetched on a script's behalf.

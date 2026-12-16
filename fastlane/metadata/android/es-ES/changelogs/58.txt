@@ -1,0 +1,5 @@
+* Los scripts de usuario vuelven a poder hacer peticiones entre dominios: GM_xmlhttpRequest se ejecuta de forma nativa y envía las cookies de la página en la que corre el script.
+* Un script ya no sobrescribe los valores guardados de otro script que se ejecuta en la misma página.
+* Los scripts que piden document-end o document-idle ahora se ejecutan después de analizar la página, no antes.
+* GM_info muestra el nombre, la descripción y el id reales del script.
+* Solo se descargan direcciones http y https en nombre de un script.
