@@ -4,6 +4,7 @@ import app.eddy.browser.scan.ScanScreen
 import app.eddy.browser.R
 import androidx.compose.material3.Button
 import app.eddy.browser.util.str
+import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
 import android.app.Activity
@@ -260,8 +261,9 @@ private fun BrowserPage(vm: BrowserViewModel, settings: Settings, tab: BrowserTa
     val atTop = settings.toolbarPosition == ToolbarPosition.TOP
     val suggestions by vm.suggestions.collectAsStateWithLifecycle()
     val browsing = vm.screen == Screen.BROWSER
+    val density = LocalDensity.current
 
-    val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    val imeVisible = WindowInsets.ime.getBottom(density) > 0
     // Firefox-style tab swipe: dragging the bar slides the page and bar sideways and pulls the neighbouring tab in.
     val swipe = remember { Animatable(0f) }
     var pageWidth by remember { mutableIntStateOf(0) }
@@ -309,19 +311,26 @@ private fun BrowserPage(vm: BrowserViewModel, settings: Settings, tab: BrowserTa
     }.graphicsLayer { translationX = swipe.value }
     val swipeDir by remember { derivedStateOf { sign(swipe.value).toInt() } }
 
-    // When the search box closes, the keyboard lags a couple of hundred ms behind vm.editing flipping to
-    // false. `imeVisible && !vm.editing` would hide the bar the instant you cancel and then pop it back —
-    // the jarring squeeze. Hold the bar visible through that lag so Chrome settles in one smooth move.
+    // The search box must not move the toolbar. The IME only resizes the window when the keyboard belongs
+    // to the page; when it is our editor's keyboard, or its own dismissal is still animating out, the chrome
+    // stays put instead of being pushed up and then snapping back down when you cancel.
     var editorSettling by remember { mutableStateOf(false) }
+    val editorActive = vm.editing || editorSettling
+    val chromeHidden = imeVisible && !editorActive
     LaunchedEffect(vm.editing) {
         if (vm.editing) editorSettling = true
-        else if (editorSettling) { delay(260); editorSettling = false }
+        else if (editorSettling) {
+            // Keep the chrome still until the keyboard is actually gone, not for a guessed number of ms.
+            val deadline = SystemClock.uptimeMillis() + 700
+            while (WindowInsets.ime.getBottom(density) > 0 && SystemClock.uptimeMillis() < deadline) delay(50)
+            editorSettling = false
+        }
     }
-    val chromeHidden = imeVisible && !vm.editing && !editorSettling
 
     Box(Modifier.fillMaxSize().onSizeChanged { pageWidth = it.width }) {
-        // While typing into a page the keyboard, not the toolbar, gets the space. The editor manages its own insets.
-        Column(Modifier.fillMaxSize().then(if (vm.editing) Modifier else Modifier.imePadding())) {
+        // While typing into a page the keyboard, not the toolbar, gets the space. The editor manages its own
+        // insets, and while it is open or settling the column keeps its full height so the bar cannot shift.
+        Column(Modifier.fillMaxSize().then(if (editorActive) Modifier else Modifier.imePadding())) {
             if (atTop) Chrome(vm, tab, settings, atTop = true, hidden = chromeHidden, swipe = tabSwipe)
             Box(Modifier.weight(1f).fillMaxWidth().then(if (atTop) Modifier.navigationBarsPadding() else Modifier)) {
                 // Sits in the page area so the screenshot lines up with the page it replaces.
@@ -412,7 +421,8 @@ private fun Chrome(vm: BrowserViewModel, tab: BrowserTab?, settings: Settings, a
     val expanded = vm.chromeVisible || home
     // Full screen leaves only the page; scrolling up brings the whole toolbar back. Rather than popping in
     // and out instantly — which yanked the page when the search box closed — the bar grows and shrinks
-    // with a spring, so the page underneath slides instead of jumping.
+    // with a spring, so the page underneath slides instead of jumping. The bar is never hidden while the
+    // search box is open or its keyboard is still closing, so cancelling never hides it and slides it back in.
     val visible = !hidden && !(vm.fullscreen && !expanded)
     AnimatedVisibility(
         visible = visible,
