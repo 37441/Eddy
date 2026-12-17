@@ -183,8 +183,9 @@ fun MenuSheet(vm: BrowserViewModel, tab: BrowserTab?, bookmarked: Boolean, hidde
                 Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = Dimens.gutter).padding(bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                val actionByEnum = actions.associateBy { it.action }
-                val quickItems = quickBar.mapNotNull { actionByEnum[it] }
+                // quickBar stores MenuItem names, so index by name rather than by the enum.
+                val actionByName = actions.associateBy { it.action.name }
+                val quickItems = quickBar.mapNotNull { actionByName[it] }
                 var addOpen by remember { mutableStateOf(false) }
                 if (editing) {
                     Text(str(R.string.shortcut_edit_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
