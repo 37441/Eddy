@@ -1,5 +1,6 @@
 package app.eddy.browser.browser
 
+import app.eddy.browser.scan.ScanScreen
 import app.eddy.browser.R
 import androidx.compose.material3.Button
 import app.eddy.browser.util.str

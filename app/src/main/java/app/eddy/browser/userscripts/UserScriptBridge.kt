@@ -82,11 +82,13 @@ class UserScriptBridge(
     }
 
     private fun perform(req: GMPayload): String {
+        val hasBody = req.data.isNotEmpty() && req.method.uppercase() !in setOf("GET", "HEAD")
         val conn = (URL(req.url).openConnection() as HttpURLConnection).apply {
             requestMethod = req.method.uppercase()
             connectTimeout = if (req.timeout > 0) req.timeout else 20_000
             readTimeout = if (req.timeout > 0) req.timeout else 20_000
             instanceFollowRedirects = true
+            doOutput = hasBody
             req.headers.forEach { (k, v) -> setRequestProperty(k, v) }
             // A native request starts with no cookies, so a script calling its own site would look logged
             // out. Reuse the page's cookie jar unless the script set a Cookie header itself.
@@ -96,10 +98,7 @@ class UserScriptBridge(
             }
         }
         try {
-            if (req.data.isNotEmpty() && req.method.uppercase() !in setOf("GET", "HEAD")) {
-                doOutput = true
-                conn.outputStream.use { it.write(req.data.toByteArray()) }
-            }
+            if (hasBody) conn.outputStream.use { it.write(req.data.toByteArray()) }
             val code = conn.responseCode
             val stream = if (code in 200..299) conn.inputStream else conn.errorStream
             // A script can point at a huge or endless response; cap what crosses back into the page.

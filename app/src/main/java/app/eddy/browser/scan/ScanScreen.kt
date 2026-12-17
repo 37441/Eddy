@@ -82,7 +82,7 @@ fun ScanScreen(onResult: (String) -> Unit, onClose: () -> Unit) {
 @Composable
 private fun CameraPreview(onResult: (String) -> Unit) {
     val context = LocalContext.current
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val lifecycleOwner = LocalLifecycleOwner.current
     val executor = remember { Executors.newSingleThreadExecutor() }
     val done = remember { AtomicBoolean(false) }
     val reader = remember { MultiFormatReader() }
@@ -117,7 +117,7 @@ private fun CameraPreview(onResult: (String) -> Unit) {
             }
             runCatching {
                 provider.unbindAll()
-                provider.bindToLifecycle(lifecycle, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis)
+                provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis)
             }
             providerRef = provider
         }, main)
