@@ -4,7 +4,7 @@ import app.eddy.browser.scan.ScanScreen
 import app.eddy.browser.R
 import androidx.compose.material3.Button
 import app.eddy.browser.util.str
-import android.os.SystemClock
+
 import android.view.View
 import android.view.ViewGroup
 import android.app.Activity
@@ -317,12 +317,11 @@ private fun BrowserPage(vm: BrowserViewModel, settings: Settings, tab: BrowserTa
     var editorSettling by remember { mutableStateOf(false) }
     val editorActive = vm.editing || editorSettling
     val chromeHidden = imeVisible && !editorActive
-    LaunchedEffect(vm.editing) {
+    LaunchedEffect(vm.editing, imeVisible) {
         if (vm.editing) editorSettling = true
         else if (editorSettling) {
             // Keep the chrome still until the keyboard is actually gone, not for a guessed number of ms.
-            val deadline = SystemClock.uptimeMillis() + 700
-            while (WindowInsets.ime.getBottom(density) > 0 && SystemClock.uptimeMillis() < deadline) delay(50)
+            if (imeVisible) delay(700)
             editorSettling = false
         }
     }
