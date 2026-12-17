@@ -1048,11 +1048,12 @@ class BrowserViewModel(private val app: Application) : AndroidViewModel(app), Br
         }
     }
 
+    // tone sits before block so a trailing lambda still lands on the action: snackbar(text, action) { … }
     fun snackbar(
         text: String,
         action: String? = null,
-        block: (() -> Unit)? = null,
         tone: SnackbarTone = SnackbarTone.NEUTRAL,
+        block: (() -> Unit)? = null,
     ) {
         snackbarChannel.trySend(SnackbarMessage(text, action, block, tone))
     }
