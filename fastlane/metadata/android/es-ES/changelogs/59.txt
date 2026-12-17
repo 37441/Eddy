@@ -1,0 +1,5 @@
+* La barra inferior se ha redibujado por completo, con iconos más nítidos.
+* La fila de accesos directos ahora muestra qué botones has añadido justo después de elegirlos.
+* Mantener pulsado y arrastrar un acceso directo da paso a una animación fluida de levantar y reordenar.
+* El escáner QR aparece con un fundido sobre un fondo oscuro en vez de deslizarse y saltar.
+* La barra de herramientas ya no se sacude al cancelar una búsqueda.

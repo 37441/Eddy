@@ -1,5 +1,8 @@
 package app.eddy.browser.browser
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import app.eddy.browser.R
 import app.eddy.browser.util.str
 import androidx.compose.foundation.clickable
@@ -117,15 +120,15 @@ fun MenuSheet(vm: BrowserViewModel, tab: BrowserTab?, bookmarked: Boolean, hidde
     val mediaPlaying = MediaService.isPlaying(LocalContext.current)
     val ready = tab?.webView != null
     val healthy = ready && tab?.error == null
-    val actions = buildList {
+    // Every action, regardless of the current page or the hidden set. The shortcut row resolves its items from
+    // this full list so a saved shortcut never vanishes just because it happens to be unavailable right now.
+    val allActions = buildList {
         fun item(
             action: MenuItem, icon: ImageVector, available: Boolean = true,
             enabled: Boolean = true, active: Boolean = false, displayLabel: Int = action.label,
             click: () -> Unit,
         ) {
-            if (editing || (available && action.name !in hidden)) {
-                add(MenuAction(action, str(if (editing) action.label else displayLabel), icon, enabled, active, click))
-            }
+            add(MenuAction(action, str(if (editing) action.label else displayLabel), icon, enabled, active, click, available))
         }
         item(MenuItem.Forward, Icons.AutoMirrored.Rounded.ArrowForward, webPage, tab?.canGoForward == true, click = act { vm.goForward() })
         item(MenuItem.Reload, Icons.Rounded.Refresh, webPage, ready, click = act { vm.reload() })
@@ -155,7 +158,9 @@ fun MenuSheet(vm: BrowserViewModel, tab: BrowserTab?, bookmarked: Boolean, hidde
         item(MenuItem.Bookmarks, Icons.Rounded.Bookmarks, click = act { vm.screen = Screen.BOOKMARKS })
         item(MenuItem.Passwords, Icons.Rounded.Key, click = act { vm.screen = Screen.PASSWORDS })
         item(MenuItem.Settings, Icons.Rounded.Settings, click = act { vm.screen = Screen.SETTINGS })
-    }.sortedBy { reorder.rank(it.action) }
+    }
+    // The normal menu only shows what applies here; in edit mode everything is listed so it can be toggled.
+    val actions = allActions.filter { editing || (it.available && it.action.name !in hidden) }.sortedBy { reorder.rank(it.action) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -184,7 +189,7 @@ fun MenuSheet(vm: BrowserViewModel, tab: BrowserTab?, bookmarked: Boolean, hidde
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 // quickBar stores MenuItem names, so index by name rather than by the enum.
-                val actionByName = actions.associateBy { it.action.name }
+                val actionByName = allActions.associateBy { it.action.name }
                 val quickItems = quickBar.mapNotNull { actionByName[it] }
                 var addOpen by remember { mutableStateOf(false) }
                 if (editing) {
@@ -381,6 +386,9 @@ private enum class MenuItem(val label: Int, val section: Section) {
 private class MenuAction(
     val action: MenuItem, val label: String, val icon: ImageVector,
     val enabled: Boolean, val highlighted: Boolean, val onClick: () -> Unit,
+    // Whether the action applies to the current page. Kept on the item so the shortcut row can still render
+    // and resolve it even when it is momentarily unavailable, instead of dropping it from the list entirely.
+    val available: Boolean = true,
 )
 
 /** Icon over label, used for the page actions and the library shortcuts. */
@@ -388,25 +396,29 @@ private class MenuAction(
 private fun QuickButton(q: MenuAction, modifier: Modifier, lifted: Boolean = false, placeholder: Boolean = false, onClick: (() -> Unit)? = null) {
     // While dragging, the preview sheds its card: just icon + label, slightly smaller and translucent, so the
     // finger carries a light ghost instead of a heavy box. The slot it would land in gets a soft highlight.
-    val bg = when {
+    val fg = if (q.highlighted && !lifted) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+    // Ease everything the lift changes: the shadow, the alpha and the placeholder tint fade instead of snapping.
+    val elev by animateDpAsState(if (lifted) 8.dp else 0.dp, spatialSpring(), label = "quickElev")
+    val tint = when {
         lifted -> Color.Transparent
         placeholder -> MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
         q.highlighted -> MaterialTheme.colorScheme.primaryContainer
         else -> MaterialTheme.colorScheme.surfaceContainerHigh
     }
-    val fg = if (q.highlighted && !lifted) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+    val color by animateColorAsState(tint, effectSpring(), label = "quickBg")
+    val contentAlpha by animateFloatAsState(if (!q.enabled) 0.38f else if (lifted) 0.9f else 1f, effectSpring(), label = "quickAlpha")
     Surface(
         onClick = onClick ?: q.onClick,
         enabled = q.enabled || onClick != null,
         modifier = modifier.heightIn(min = 72.dp),
         shape = RoundedCornerShape(24.dp),
-        color = bg,
+        color = color,
         contentColor = fg,
-        shadowElevation = if (lifted) 6.dp else 0.dp,
+        shadowElevation = elev,
     ) {
         Column(
             Modifier.padding(vertical = 12.dp, horizontal = 4.dp)
-                .alpha(if (!q.enabled) 0.38f else if (lifted) 0.85f else 1f),
+                .alpha(contentAlpha),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
         ) {

@@ -1,0 +1,5 @@
+* The bottom bar is redrawn from scratch, with crisper icons.
+* The shortcut row now shows which buttons you have added right after you pick them.
+* Long-press dragging a shortcut gives way to a smooth lift-and-reorder animation.
+* The QR scanner fades in on a dark backdrop instead of sliding and popping.
+* The toolbar no longer jolts when you cancel a search.

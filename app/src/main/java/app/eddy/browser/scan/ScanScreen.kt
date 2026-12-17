@@ -13,7 +13,8 @@ import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,6 +40,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -53,6 +56,7 @@ import com.google.zxing.common.HybridBinarizer
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import app.eddy.browser.R
+import app.eddy.browser.ui.animation.effectSpring
 import app.eddy.browser.util.str
 
 /**
@@ -76,7 +80,7 @@ fun ScanScreen(onResult: (String) -> Unit, onClose: () -> Unit) {
 
     LaunchedEffect(Unit) { if (!granted) ask.launch(Manifest.permission.CAMERA) }
 
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().background(Color.Black)) {
         if (granted) CameraPreview(onResult = onResult)
         else Column(
             Modifier.fillMaxSize().padding(32.dp),
@@ -141,6 +145,10 @@ private fun CameraPreview(onResult: (String) -> Unit) {
     val view = remember {
         PreviewView(context).apply { scaleType = PreviewView.ScaleType.FILL_CENTER }
     }
+    // CameraX binds asynchronously, so the first frames arrive after this composes. Fade the preview in
+    // once it is bound instead of the dark surface snapping to a bright scene mid-animation.
+    var ready by remember { mutableStateOf(false) }
+    val contentAlpha by animateFloatAsState(if (ready) 1f else 0f, effectSpring(), label = "cam-fade")
 
     DisposableEffect(Unit) {
         val future = ProcessCameraProvider.getInstance(context)
@@ -168,6 +176,7 @@ private fun CameraPreview(onResult: (String) -> Unit) {
                 provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis)
             }
             providerRef = provider
+            ready = true
         }, main)
 
         onDispose {
@@ -178,7 +187,7 @@ private fun CameraPreview(onResult: (String) -> Unit) {
         }
     }
 
-    AndroidView(factory = { view }, modifier = Modifier.fillMaxSize())
+    AndroidView(factory = { view }, modifier = Modifier.fillMaxSize().graphicsLayer { alpha = contentAlpha })
 }
 
 /** Rotates the YUV luma plane upright, then hands it to ZXing as a plain luminance bitmap. */

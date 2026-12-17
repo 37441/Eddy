@@ -13,10 +13,12 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.animation.core.snap
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
@@ -52,6 +54,7 @@ import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -59,8 +62,10 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Image
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.delay
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.ContentScale
@@ -173,11 +178,19 @@ fun BrowserRoot(vm: BrowserViewModel) {
                 Overlay(vm.screen == Screen.SOURCE, overlayModifier) { SourceScreen(vm) }
                 Overlay(vm.screen == Screen.SETTINGS, overlayModifier) { SettingsScreen(vm, settings) }
                 Overlay(vm.screen == Screen.USER_SCRIPTS, overlayModifier) { ScriptRepositoryScreen(vm) }
-                Overlay(vm.screen == Screen.SCAN, overlayModifier) {
-                    ScanScreen(
-                        onResult = { vm.openScannedCode(it); vm.screen = Screen.BROWSER },
-                        onClose = { vm.screen = Screen.BROWSER },
-                    )
+                // The scanner uses a plain fade on a dark backdrop instead of the generic slide-and-scale: a
+                // sliding photo of the camera reads as a glitch, and once bound the preview fades in itself.
+                AnimatedVisibility(
+                    visible = vm.screen == Screen.SCAN,
+                    enter = fadeIn(effectSpring()),
+                    exit = fadeOut(effectSpring()),
+                ) {
+                    Surface(overlayModifier.fillMaxSize(), color = Color.Black) {
+                        ScanScreen(
+                            onResult = { vm.openScannedCode(it); vm.screen = Screen.BROWSER },
+                            onClose = { vm.screen = Screen.BROWSER },
+                        )
+                    }
                 }
 
                 val snackbar = remember { SnackbarHostState() }
@@ -296,10 +309,20 @@ private fun BrowserPage(vm: BrowserViewModel, settings: Settings, tab: BrowserTa
     }.graphicsLayer { translationX = swipe.value }
     val swipeDir by remember { derivedStateOf { sign(swipe.value).toInt() } }
 
+    // When the search box closes, the keyboard lags a couple of hundred ms behind vm.editing flipping to
+    // false. `imeVisible && !vm.editing` would hide the bar the instant you cancel and then pop it back —
+    // the jarring squeeze. Hold the bar visible through that lag so Chrome settles in one smooth move.
+    var editorSettling by remember { mutableStateOf(false) }
+    LaunchedEffect(vm.editing) {
+        if (vm.editing) editorSettling = true
+        else if (editorSettling) { delay(260); editorSettling = false }
+    }
+    val chromeHidden = imeVisible && !vm.editing && !editorSettling
+
     Box(Modifier.fillMaxSize().onSizeChanged { pageWidth = it.width }) {
         // While typing into a page the keyboard, not the toolbar, gets the space. The editor manages its own insets.
         Column(Modifier.fillMaxSize().then(if (vm.editing) Modifier else Modifier.imePadding())) {
-            if (atTop) Chrome(vm, tab, settings, atTop = true, hidden = imeVisible && !vm.editing, swipe = tabSwipe)
+            if (atTop) Chrome(vm, tab, settings, atTop = true, hidden = chromeHidden, swipe = tabSwipe)
             Box(Modifier.weight(1f).fillMaxWidth().then(if (atTop) Modifier.navigationBarsPadding() else Modifier)) {
                 // Sits in the page area so the screenshot lines up with the page it replaces.
                 if (swipeDir != 0) vm.adjacentTab(-swipeDir)?.let {
@@ -329,7 +352,7 @@ private fun BrowserPage(vm: BrowserViewModel, settings: Settings, tab: BrowserTa
                 AutofillLayer(vm, tab, imeVisible, Modifier.align(Alignment.BottomCenter))
                 SaveLoginLayer(vm, tab, atTop, Modifier.align(if (atTop) Alignment.TopCenter else Alignment.BottomCenter))
             }
-            if (!atTop) Chrome(vm, tab, settings, atTop = false, hidden = imeVisible && !vm.editing, swipe = tabSwipe)
+            if (!atTop) Chrome(vm, tab, settings, atTop = false, hidden = chromeHidden, swipe = tabSwipe)
             // The fixed bottom bar sits under the toolbar and above the system navigation bar.
             BottomBar(
                 canGoBack = tab?.canGoBack == true,
@@ -387,25 +410,33 @@ private fun contentPaddingFor(atTop: Boolean): PaddingValues =
 private fun Chrome(vm: BrowserViewModel, tab: BrowserTab?, settings: Settings, atTop: Boolean, hidden: Boolean, swipe: Modifier) {
     val home = tab?.isHome != false
     val expanded = vm.chromeVisible || home
-    // Full screen leaves only the page; scrolling up brings the whole toolbar back.
-    if (hidden || vm.fullscreen && !expanded) return
-    Column(
-        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)
-            .then(if (atTop) Modifier.statusBarsPadding() else Modifier.navigationBarsPadding())
-            .padding(horizontal = 10.dp, vertical = Dimens.chromeGap),
-        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(Dimens.chromeGap),
+    // Full screen leaves only the page; scrolling up brings the whole toolbar back. Rather than popping in
+    // and out instantly — which yanked the page when the search box closed — the bar grows and shrinks
+    // with a spring, so the page underneath slides instead of jumping.
+    val visible = !hidden && !(vm.fullscreen && !expanded)
+    AnimatedVisibility(
+        visible = visible,
+        enter = expandVertically(spatialSpring()) + fadeIn(effectSpring()),
+        exit = shrinkVertically(spatialSpring()) + fadeOut(effectSpring()),
     ) {
-        BrowserBar(
-            settings = settings,
-            tab = tab,
-            compact = !expanded,
-            onBack = vm::goBack,
-            onEdit = vm::startEditing,
-            onExpand = vm::showChrome,
-            onSiteInfo = { vm.siteInfoVisible = true },
-            onStop = vm::reloadOrStop,
-            modifier = swipe,
-        )
+        Column(
+            Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)
+                .then(if (atTop) Modifier.statusBarsPadding() else Modifier.navigationBarsPadding())
+                .padding(horizontal = 10.dp, vertical = Dimens.chromeGap),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(Dimens.chromeGap),
+        ) {
+            BrowserBar(
+                settings = settings,
+                tab = tab,
+                compact = !expanded,
+                onBack = vm::goBack,
+                onEdit = vm::startEditing,
+                onExpand = vm::showChrome,
+                onSiteInfo = { vm.siteInfoVisible = true },
+                onStop = vm::reloadOrStop,
+                modifier = swipe,
+            )
+        }
     }
 }
 
