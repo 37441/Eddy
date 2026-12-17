@@ -777,4 +777,12 @@
     <string name="choose_image">选择图片</string>
     <string name="remove_wallpaper">移除壁纸</string>
     <string name="could_not_use_that_image">无法使用该图片</string>
+    <string name="choose_download_folder">选择文件夹</string>
+    <string name="download_folder_reset">使用默认位置</string>
+    <string name="shortcut_add">添加</string>
+    <string name="shortcut_edit_hint">点击铅笔图标添加、移除或拖动快捷方式</string>
+    <string name="upload_script">上传脚本</string>
+    <string name="script_format_title">自定义脚本格式</string>
+    <string name="script_format_help">一个带元数据块的 .user.js 文件：\n// ==UserScript==\n// @name        我的脚本\n// @description 脚本作用\n// @match       https://example.com/*\n// @run-at      document-end\n// ==/UserScript==\n\n(() =&gt; { /* 你的代码 */ })();</string>
+    <string name="script_upload_failed">无法读取该脚本</string>
 </resources>

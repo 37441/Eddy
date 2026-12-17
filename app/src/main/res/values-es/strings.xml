@@ -793,4 +793,12 @@ Cada sitio, buscador y servidor de listas con el que contactas puede ver tu dire
     <string name="choose_image">Elegir imagen</string>
     <string name="remove_wallpaper">Quitar fondo de pantalla</string>
     <string name="could_not_use_that_image">No se pudo usar esa imagen</string>
+    <string name="choose_download_folder">Elegir carpeta</string>
+    <string name="download_folder_reset">Usar predeterminado</string>
+    <string name="shortcut_add">Añadir</string>
+    <string name="shortcut_edit_hint">Toca el lápiz para añadir, quitar o arrastrar accesos</string>
+    <string name="upload_script">Subir script</string>
+    <string name="script_format_title">Formato de script personalizado</string>
+    <string name="script_format_help">Un archivo .user.js con un bloque de metadatos:\n// ==UserScript==\n// @name        Mi script\n// @description Qué hace\n// @match       https://example.com/*\n// @run-at      document-end\n// ==/UserScript==\n\n(() =&gt; { /* tu código */ })();</string>
+    <string name="script_upload_failed">No se pudo leer ese script</string>
 </resources>

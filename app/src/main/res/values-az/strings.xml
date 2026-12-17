@@ -786,4 +786,12 @@ Ayarlarınızı ixrac etsəniz (Ayarlar &gt; Əlavə &gt; Ayarları ixrac et), E
     <string name="choose_image">Şəkil seçin</string>
     <string name="remove_wallpaper">Divar kağızını silin</string>
     <string name="could_not_use_that_image">Bu şəkildən istifadə etmək mümkün olmadı</string>
+    <string name="choose_download_folder">Qovluq seç</string>
+    <string name="download_folder_reset">Defolt istifadə et</string>
+    <string name="shortcut_add">Əlavə et</string>
+    <string name="shortcut_edit_hint">Qısa yolları əlavə etmək, silmək və ya sürüşdürmək üçün qələmə toxunun</string>
+    <string name="upload_script">Skript yüklə</string>
+    <string name="script_format_title">Fərdi skript formatı</string>
+    <string name="script_format_help">Metaməlumat bloku olan .user.js faylı:\n// ==UserScript==\n// @name        Skriptim\n// @description Nə edir\n// @match       https://example.com/*\n// @run-at      document-end\n// ==/UserScript==\n\n(() =&gt; { /* kodunuz */ })();</string>
+    <string name="script_upload_failed">Skript oxuna bilmədi</string>
 </resources>

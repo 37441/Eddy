@@ -1001,6 +1001,22 @@ class BrowserViewModel(private val app: Application) : AndroidViewModel(app), Br
         }
     }
 
+    /** Installs a script the user picked from storage. A null body means the file could not be read. */
+    fun installUserScriptFromFile(fileName: String, code: String?) {
+        if (code.isNullOrBlank()) {
+            snackbar(str(R.string.script_upload_failed))
+            return
+        }
+        viewModelScope.launch {
+            val result = runCatching {
+                val id = "local:" + fileName.lowercase().replace(Regex("[^a-z0-9._-]"), "_")
+                userScripts.install(id, "", code, fileName.substringBeforeLast('.').ifBlank { "User script" }, "")
+                applyUserScriptsToTabs()
+            }
+            snackbar(str(if (result.isSuccess) R.string.script_installed else R.string.could_not_install_script))
+        }
+    }
+
     fun setUserScriptEnabled(script: InstalledScript, enabled: Boolean) {
         viewModelScope.launch {
             userScripts.setEnabled(script.id, enabled)

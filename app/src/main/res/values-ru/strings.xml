@@ -804,4 +804,12 @@
     <string name="choose_image">Выбрать изображение</string>
     <string name="remove_wallpaper">Убрать обои</string>
     <string name="could_not_use_that_image">Не удалось использовать это изображение</string>
+    <string name="choose_download_folder">Выбрать папку</string>
+    <string name="download_folder_reset">По умолчанию</string>
+    <string name="shortcut_add">Добавить</string>
+    <string name="shortcut_edit_hint">Нажмите карандаш, чтобы добавлять, убирать или перетаскивать ярлыки</string>
+    <string name="upload_script">Загрузить скрипт</string>
+    <string name="script_format_title">Формат пользовательского скрипта</string>
+    <string name="script_format_help">Файл .user.js с блоком метаданных:\n// ==UserScript==\n// @name        Мой скрипт\n// @description Что делает\n// @match       https://example.com/*\n// @run-at      document-end\n// ==/UserScript==\n\n(() =&gt; { /* ваш код */ })();</string>
+    <string name="script_upload_failed">Не удалось прочитать скрипт</string>
 </resources>

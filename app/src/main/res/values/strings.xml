@@ -789,4 +789,12 @@ Each site, search engine and list host you contact can see your IP address and t
     <string name="choose_image">Choose image</string>
     <string name="remove_wallpaper">Remove wallpaper</string>
     <string name="could_not_use_that_image">Could not use that image</string>
+    <string name="choose_download_folder">Choose folder</string>
+    <string name="download_folder_reset">Use default</string>
+    <string name="shortcut_add">Add</string>
+    <string name="shortcut_edit_hint">Tap the pencil to add, remove or drag shortcuts</string>
+    <string name="upload_script">Upload script</string>
+    <string name="script_format_title">Custom script format</string>
+    <string name="script_format_help">A .user.js file with a metadata block:\n// ==UserScript==\n// @name        My script\n// @description What it does\n// @match       https://example.com/*\n// @run-at      document-end\n// ==/UserScript==\n\n(() =&gt; { /* your code */ })();</string>
+    <string name="script_upload_failed">Could not read that script</string>
 </resources>

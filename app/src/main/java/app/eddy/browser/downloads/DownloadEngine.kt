@@ -6,6 +6,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
 import android.os.Environment
+import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.util.Base64
 import app.eddy.browser.data.database.DownloadDao
@@ -334,9 +335,22 @@ class DownloadEngine(
     }
 
     private suspend fun publish(d: DownloadEntity, part: File) {
+        val s = settings()
+        // A folder picked through the system picker wins over the built-in location; if it is gone or
+        // read-only the download still lands in Downloads instead of failing.
+        if (s.downloadTreeUri.isNotBlank()) {
+            val target = runCatching { publishToTree(s.downloadTreeUri, d, part) }.getOrNull()
+            if (target != null) {
+                part.delete()
+                cookies.remove(d.id)
+                dao.update(d.copy(status = DownloadStatus.COMPLETED, contentUri = target.toString(), totalBytes = d.downloadedBytes))
+                _events.tryEmit(DownloadEvent(d.id, d.fileName, success = true, contentUri = target.toString(), mimeType = d.mimeType))
+                return
+            }
+        }
         val resolver = context.contentResolver
         val folder = Environment.DIRECTORY_DOWNLOADS +
-            if (settings().downloadLocation == DownloadLocation.EDDY_FOLDER) "/Eddy" else ""
+            if (s.downloadLocation == DownloadLocation.EDDY_FOLDER) "/Eddy" else ""
         val values = ContentValues().apply {
             put(MediaStore.Downloads.DISPLAY_NAME, d.fileName)
             put(MediaStore.Downloads.MIME_TYPE, d.mimeType.ifBlank { "application/octet-stream" })
@@ -355,6 +369,24 @@ class DownloadEngine(
         cookies.remove(d.id)
         dao.update(d.copy(status = DownloadStatus.COMPLETED, contentUri = uri.toString(), totalBytes = d.downloadedBytes))
         _events.tryEmit(DownloadEvent(d.id, d.fileName, success = true, contentUri = uri.toString(), mimeType = d.mimeType))
+    }
+
+    /** Writes the finished file into the folder the user picked in the system picker. */
+    private fun publishToTree(tree: String, d: DownloadEntity, part: File): Uri {
+        val resolver = context.contentResolver
+        val treeUri = Uri.parse(tree)
+        val parent = DocumentsContract.buildDocumentUriUsingTree(treeUri, DocumentsContract.getTreeDocumentId(treeUri))
+        val doc = DocumentsContract.createDocument(
+            resolver, parent, d.mimeType.ifBlank { "application/octet-stream" }, d.fileName,
+        ) ?: throw IOException(str(R.string.cannot_create_file))
+        try {
+            resolver.openOutputStream(doc)?.use { out -> part.inputStream().use { it.copyTo(out, BUFFER) } }
+                ?: throw IOException(str(R.string.cannot_create_file))
+        } catch (e: Exception) {
+            runCatching { DocumentsContract.deleteDocument(resolver, doc) }
+            throw e
+        }
+        return doc
     }
 
     /** Adds an already complete local file (a blob the page handed over) to Downloads and the list. */

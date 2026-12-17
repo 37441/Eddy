@@ -31,6 +31,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.Gavel
@@ -180,6 +181,18 @@ private fun RootPage(vm: BrowserViewModel, searching: Boolean, query: String, on
 @Composable
 private fun GeneralSettings(vm: BrowserViewModel, s: Settings) {
     var editHome by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val pickDownloadFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            }
+            val name = runCatching {
+                android.provider.DocumentsContract.getTreeDocumentId(uri).substringAfterLast(':').substringAfterLast('/').ifBlank { "Downloads" }
+            }.getOrDefault("Downloads")
+            vm.launchSettings { it.copy(downloadTreeUri = uri.toString(), downloadTreeName = name) }
+        }
+    }
     SettingsGroup(str(R.string.search)) {
         NavRow(str(R.string.default_search_engine), { vm.settingsStack.add(SettingsPage.SEARCH_ENGINES) }, s.searchEngine.name, Icons.Rounded.Search)
         GroupDivider()
@@ -204,6 +217,17 @@ private fun GeneralSettings(vm: BrowserViewModel, s: Settings) {
             { if (it == DownloadLocation.DOWNLOADS) str(R.string.downloads) else "Downloads/Eddy" },
             { v -> vm.launchSettings { it.copy(downloadLocation = v) } },
         )
+        GroupDivider()
+        ActionRow(
+            str(R.string.choose_download_folder),
+            { pickDownloadFolder.launch(null) },
+            s.downloadTreeUri.ifBlank { str(R.string.not_set) }.let { if (s.downloadTreeUri.isBlank()) it else s.downloadTreeName.ifBlank { it } },
+            Icons.Rounded.Folder,
+        )
+        if (s.downloadTreeUri.isNotBlank()) {
+            GroupDivider()
+            ActionRow(str(R.string.download_folder_reset), { vm.launchSettings { it.copy(downloadTreeUri = "", downloadTreeName = "") } })
+        }
         SwitchRow(str(R.string.download_with_another_app), s.externalDownloads, { v -> vm.launchSettings { it.copy(externalDownloads = v) } }, str(R.string.download_with_another_app_summary))
     }
     if (editHome) {

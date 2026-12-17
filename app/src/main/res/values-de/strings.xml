@@ -786,4 +786,12 @@ Jede Website, Suchmaschine und jeder Listenanbieter, den du kontaktierst, kann d
     <string name="choose_image">Bild auswählen</string>
     <string name="remove_wallpaper">Hintergrundbild entfernen</string>
     <string name="could_not_use_that_image">Dieses Bild kann nicht verwendet werden</string>
+    <string name="choose_download_folder">Ordner wählen</string>
+    <string name="download_folder_reset">Standard verwenden</string>
+    <string name="shortcut_add">Hinzufügen</string>
+    <string name="shortcut_edit_hint">Tippe auf den Stift, um Verknüpfungen hinzuzufügen, zu entfernen oder zu ziehen</string>
+    <string name="upload_script">Skript hochladen</string>
+    <string name="script_format_title">Format für eigene Skripte</string>
+    <string name="script_format_help">Eine .user.js-Datei mit Metadatenblock:\n// ==UserScript==\n// @name        Mein Skript\n// @description Was es tut\n// @match       https://example.com/*\n// @run-at      document-end\n// ==/UserScript==\n\n(() =&gt; { /* dein Code */ })();</string>
+    <string name="script_upload_failed">Skript konnte nicht gelesen werden</string>
 </resources>

@@ -11,6 +11,9 @@ val DefaultManualClearTypes: Set<DataType> = setOf(DataType.HISTORY, DataType.CA
 /** Default types cleared when "Clear when I leave" is enabled (and for the [ProtectionLevel.STRICT] preset). */
 val DefaultClearOnExitTypes: Set<DataType> = setOf(DataType.HISTORY, DataType.COOKIES, DataType.CACHE)
 
+/** The four library shortcuts the sheet showed before the row became customizable. */
+val DefaultQuickBar: List<String> = listOf("Bookmarks", "History", "Passwords", "Downloads")
+
 /** Presets over the privacy switches. The level is derived, never stored: any other mix of switches reads as CUSTOM. */
 enum class ProtectionLevel {
     BALANCED, STRICT, CUSTOM;
@@ -72,6 +75,8 @@ data class Settings(
     val hiddenMenuItems: Set<String> = emptySet(),
     /** Menu item names in the order the user dragged them into; items missing from it keep their built-in place. */
     val menuOrder: List<String> = emptyList(),
+    /** The shortcut row above the sheet's groups, in the order the user arranged it. */
+    val quickBarItems: List<String> = DefaultQuickBar,
     val showBackButton: Boolean = true,
     val showNewTabButton: Boolean = true,
     val showBlockingBadge: Boolean = false,
@@ -98,6 +103,10 @@ data class Settings(
     val homepageUrl: String = "",
     val externalLinks: ExternalLinks = ExternalLinks.ASK,
     val downloadLocation: DownloadLocation = DownloadLocation.DOWNLOADS,
+    /** A folder the user picked through the system picker; empty means the built-in location. */
+    val downloadTreeUri: String = "",
+    /** Shown in settings under the download location row. */
+    val downloadTreeName: String = "",
     /** Hands http(s) downloads to another app chosen by the user instead of downloading them here. */
     val externalDownloads: Boolean = false,
     val adBlock: Boolean = true,

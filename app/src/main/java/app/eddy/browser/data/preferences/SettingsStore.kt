@@ -78,6 +78,7 @@ class SettingsStore(private val context: Context) {
         val palette = intPreferencesKey("palette")
         val hiddenMenuItems = stringPreferencesKey("hidden_menu_items")
         val menuOrder = stringPreferencesKey("menu_order")
+        val quickBarItems = stringPreferencesKey("quick_bar_items")
         val showBackButton = booleanPreferencesKey("show_back_button")
         val showNewTabButton = booleanPreferencesKey("show_new_tab_button")
         val showBlockingBadge = booleanPreferencesKey("show_blocking_badge")
@@ -102,6 +103,8 @@ class SettingsStore(private val context: Context) {
         val homepageUrl = stringPreferencesKey("homepage_url")
         val external = stringPreferencesKey("external_links")
         val downloadLocation = stringPreferencesKey("download_location")
+        val downloadTreeUri = stringPreferencesKey("download_tree_uri")
+        val downloadTreeName = stringPreferencesKey("download_tree_name")
         val externalDownloads = booleanPreferencesKey("external_downloads")
         val adBlock = booleanPreferencesKey("ad_block")
         val trackers = booleanPreferencesKey("trackers")
@@ -147,6 +150,7 @@ class SettingsStore(private val context: Context) {
             palette = this[K.palette] ?: d.palette,
             hiddenMenuItems = this[K.hiddenMenuItems].orEmpty().split(',').filter { it.isNotEmpty() }.toSet(),
             menuOrder = this[K.menuOrder].orEmpty().split(',').filter { it.isNotEmpty() },
+            quickBarItems = this[K.quickBarItems].orEmpty().split(',').filter { it.isNotEmpty() }.ifEmpty { d.quickBarItems },
             showBackButton = this[K.showBackButton] ?: d.showBackButton,
             showNewTabButton = this[K.showNewTabButton] ?: d.showNewTabButton,
             showBlockingBadge = this[K.showBlockingBadge] ?: d.showBlockingBadge,
@@ -171,6 +175,8 @@ class SettingsStore(private val context: Context) {
             homepageUrl = this[K.homepageUrl] ?: "",
             externalLinks = this[K.external].toEnum(d.externalLinks),
             downloadLocation = this[K.downloadLocation].toEnum(d.downloadLocation),
+            downloadTreeUri = this[K.downloadTreeUri].orEmpty(),
+            downloadTreeName = this[K.downloadTreeName].orEmpty(),
             externalDownloads = this[K.externalDownloads] ?: d.externalDownloads,
             adBlock = this[K.adBlock] ?: d.adBlock,
             trackerProtection = this[K.trackers] ?: d.trackerProtection,
@@ -209,6 +215,7 @@ class SettingsStore(private val context: Context) {
         this[K.palette] = s.palette
         this[K.hiddenMenuItems] = s.hiddenMenuItems.joinToString(",")
         this[K.menuOrder] = s.menuOrder.joinToString(",")
+        this[K.quickBarItems] = s.quickBarItems.joinToString(",")
         this[K.showBackButton] = s.showBackButton
         this[K.showNewTabButton] = s.showNewTabButton
         this[K.showBlockingBadge] = s.showBlockingBadge
@@ -233,6 +240,8 @@ class SettingsStore(private val context: Context) {
         this[K.homepageUrl] = s.homepageUrl
         this[K.external] = s.externalLinks.name
         this[K.downloadLocation] = s.downloadLocation.name
+        this[K.downloadTreeUri] = s.downloadTreeUri
+        this[K.downloadTreeName] = s.downloadTreeName
         this[K.externalDownloads] = s.externalDownloads
         this[K.adBlock] = s.adBlock
         this[K.trackers] = s.trackerProtection

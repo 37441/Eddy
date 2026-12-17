@@ -793,4 +793,12 @@ Chaque site, moteur de recherche et hébergeur de liste que vous contactez peut 
     <string name="choose_image">Choisir une image</string>
     <string name="remove_wallpaper">Retirer le fond d’écran</string>
     <string name="could_not_use_that_image">Impossible d’utiliser cette image</string>
+    <string name="choose_download_folder">Choisir un dossier</string>
+    <string name="download_folder_reset">Utiliser par défaut</string>
+    <string name="shortcut_add">Ajouter</string>
+    <string name="shortcut_edit_hint">Touchez le crayon pour ajouter, retirer ou déplacer des raccourcis</string>
+    <string name="upload_script">Importer un script</string>
+    <string name="script_format_title">Format de script personnalisé</string>
+    <string name="script_format_help">Un fichier .user.js avec un bloc de métadonnées :\n// ==UserScript==\n// @name        Mon script\n// @description Ce qu'il fait\n// @match       https://example.com/*\n// @run-at      document-end\n// ==/UserScript==\n\n(() =&gt; { /* votre code */ })();</string>
+    <string name="script_upload_failed">Impossible de lire ce script</string>
 </resources>

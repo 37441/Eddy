@@ -10,6 +10,11 @@ import app.eddy.browser.ui.components.ScreenScaffold
 import app.eddy.browser.ui.components.SearchField
 import app.eddy.browser.ui.theme.Dimens
 import app.eddy.browser.util.str
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material.icons.rounded.Upload
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -74,6 +79,16 @@ fun ScriptRepositoryScreen(vm: BrowserViewModel) {
     var category by remember { mutableStateOf<String?>(null) }
     var detail by remember { mutableStateOf<RepoScript?>(null) }
     var confirmRemove by remember { mutableStateOf<InstalledScript?>(null) }
+    var showFormat by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val pickScript = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        runCatching {
+            val name = queryName(context, uri)
+            val code = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+            vm.installUserScriptFromFile(name, code)
+        }.onFailure { vm.installUserScriptFromFile("", null) }
+    }
 
     // Fetch once per process, and again the first time the screen opens with nothing cached.
     LaunchedEffect(Unit) { vm.ensureScriptCatalogLoaded() }
@@ -82,6 +97,8 @@ fun ScriptRepositoryScreen(vm: BrowserViewModel) {
         str(R.string.user_scripts),
         onBack = { vm.screen = Screen.SETTINGS },
         actions = {
+            TextButton({ showFormat = true }) { Text(str(R.string.script_format_title)) }
+            TextButton({ pickScript.launch("*/*") }) { Icon(Icons.Rounded.Upload, null, Modifier.size(18.dp)); Text(str(R.string.upload_script)) }
             if (catalog.loading) {
                 CircularProgressIndicator(Modifier.size(20.dp).padding(end = 4.dp), strokeWidth = 2.dp)
             } else {
@@ -131,6 +148,29 @@ fun ScriptRepositoryScreen(vm: BrowserViewModel) {
             dismissButton = { TextButton({ confirmRemove = null }) { Text(str(R.string.cancel)) } },
         )
     }
+
+    if (showFormat) {
+        AlertDialog(
+            onDismissRequest = { showFormat = false },
+            title = { Text(str(R.string.script_format_title)) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Text(str(R.string.script_format_help), style = MaterialTheme.typography.bodySmall)
+                }
+            },
+            confirmButton = { TextButton({ showFormat = false }) { Text(str(R.string.done)) } },
+        )
+    }
+}
+
+/** Best-effort display name for a picked content Uri. */
+private fun queryName(context: android.content.Context, uri: Uri): String {
+    val projection = arrayOf(android.provider.OpenableColumns.DISPLAY_NAME)
+    return runCatching {
+        context.contentResolver.query(uri, projection, null, null, null)?.use { cursor ->
+            if (cursor.moveToFirst()) cursor.getString(0) else null
+        }
+    }.getOrNull() ?: "user-script.js"
 }
 
 @Composable

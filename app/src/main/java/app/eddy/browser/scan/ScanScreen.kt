@@ -1,7 +1,10 @@
 package app.eddy.browser.scan
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.BitmapFactory
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
@@ -15,8 +18,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +48,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.google.zxing.BinaryBitmap
 import com.google.zxing.MultiFormatReader
 import com.google.zxing.PlanarYUVLuminanceSource
+import com.google.zxing.RGBLuminanceSource
 import com.google.zxing.common.HybridBinarizer
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
@@ -56,6 +67,12 @@ fun ScanScreen(onResult: (String) -> Unit, onClose: () -> Unit) {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
     }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted = it }
+    // Picking a still image needs no camera permission, so the entry stays available in both states.
+    val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) {
+            runCatching { decodeImage(context, uri) }.getOrNull()?.let(onResult)
+        }
+    }
 
     LaunchedEffect(Unit) { if (!granted) ask.launch(Manifest.permission.CAMERA) }
 
@@ -76,7 +93,38 @@ fun ScanScreen(onResult: (String) -> Unit, onClose: () -> Unit) {
             }
             Button(onClick = onClose, Modifier.fillMaxWidth()) { Text(str(R.string.cancel)) }
         }
+        FilledIconButton(
+            onClick = { pickImage.launch("image/*") },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .navigationBarsPadding()
+                .padding(24.dp)
+                .size(56.dp),
+            shape = CircleShape,
+        ) {
+            Icon(
+                Icons.Rounded.PhotoLibrary,
+                contentDescription = str(R.string.choose_image),
+                modifier = Modifier.size(26.dp),
+            )
+        }
     }
+}
+
+/** Decodes a QR code from a still image the user picked from the gallery. */
+private fun decodeImage(context: Context, uri: Uri): String? {
+    val bitmap = context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) } ?: return null
+    val width = bitmap.width
+    val height = bitmap.height
+    val pixels = IntArray(width * height)
+    bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
+    bitmap.recycle()
+    if (width <= 0 || height <= 0) return null
+    val source = RGBLuminanceSource(width, height, pixels)
+    val reader = MultiFormatReader()
+    return runCatching {
+        reader.decodeWithState(BinaryBitmap(HybridBinarizer(source))).text?.trim()?.ifEmpty { null }
+    }.getOrNull().also { runCatching { reader.reset() } }
 }
 
 @Composable
