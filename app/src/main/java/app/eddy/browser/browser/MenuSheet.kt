@@ -18,7 +18,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.zIndex
+import app.eddy.browser.ui.animation.effectSpring
 import app.eddy.browser.ui.animation.rememberHaptics
+import app.eddy.browser.ui.animation.spatialSpring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column

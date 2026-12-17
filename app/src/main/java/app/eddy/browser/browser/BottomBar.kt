@@ -146,7 +146,7 @@ private fun DrawScope.drawBack(color: Color, alpha: Float) {
     val c = color.copy(alpha = color.alpha * alpha)
     val p = Path().apply {
         moveTo(u(15f), u(4.5f))
-        lineTo(u(8f), u(12))
+        lineTo(u(8f), u(12f))
         lineTo(u(15f), u(19.5f))
     }
     drawPath(p, c, style = Stroke(width = hairline(), cap = StrokeCap.Round))
@@ -157,7 +157,7 @@ private fun DrawScope.drawForward(color: Color, alpha: Float) {
     val c = color.copy(alpha = color.alpha * alpha)
     val p = Path().apply {
         moveTo(u(9f), u(4.5f))
-        lineTo(u(16f), u(12))
+        lineTo(u(16f), u(12f))
         lineTo(u(9f), u(19.5f))
     }
     drawPath(p, c, style = Stroke(width = hairline(), cap = StrokeCap.Round))
