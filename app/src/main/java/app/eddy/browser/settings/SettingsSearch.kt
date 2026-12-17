@@ -21,7 +21,6 @@ internal val settingsIndex = listOf(
     SettingEntry(R.string.default_search_engine, listOf(GENERAL, SEARCH_ENGINES), "google duckduckgo bing brave startpage"),
     SettingEntry(R.string.search_suggestions, listOf(GENERAL), "autocomplete predictions typing"),
     SettingEntry(R.string.new_tab_opens, listOf(GENERAL), "homepage home page start page custom"),
-    SettingEntry(R.string.open_links_in_other_apps, listOf(GENERAL), "external intent"),
     SettingEntry(R.string.download_location, listOf(GENERAL), "downloads folder storage"),
     SettingEntry(R.string.download_with_another_app, listOf(GENERAL), "external download manager adm idm"),
 

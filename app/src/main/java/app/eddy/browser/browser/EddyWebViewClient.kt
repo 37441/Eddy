@@ -4,9 +4,7 @@ import app.eddy.browser.R
 import app.eddy.browser.util.str
 import android.content.Intent
 import android.graphics.Bitmap
-import android.net.Uri
 import android.net.http.SslError
-import android.os.Build
 import android.os.Message
 import android.util.Log
 import android.webkit.HttpAuthHandler
@@ -17,7 +15,6 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import app.eddy.browser.data.models.ExternalLinks
 import app.eddy.browser.privacy.ContentBlocker
 import app.eddy.browser.privacy.NetworkRule
 import app.eddy.browser.util.UrlUtils
@@ -56,7 +53,6 @@ class EddyWebViewClient(
             "http", "https" -> {
                 val url = uri.toString()
                 if (request.isForMainFrame && blockAdNavigation(view, url, request.hasGesture() && !request.isRedirect)) return true
-                if (request.isForMainFrame && request.hasGesture() && openInApp(view, uri)) return true
                 val upgraded = factory.upgrade(url)
                 // The upgraded page redirects straight back to http: upgrading again would loop forever.
                 if (request.isForMainFrame && request.isRedirect && upgraded != url &&
@@ -89,38 +85,20 @@ class EddyWebViewClient(
             "about", "data", "blob", "file", "javascript", "view-source" -> return false
             "intent" -> {
                 if (!request.isForMainFrame) return true
-                val raw = uri.toString()
-                runCatching { Intent.parseUri(raw, Intent.URI_INTENT_SCHEME) }.getOrNull()?.let {
+                runCatching { Intent.parseUri(uri.toString(), Intent.URI_INTENT_SCHEME) }.getOrNull()?.let {
                     // Strip anything that could target our own components or carry selectors.
                     it.selector = null
                     it.component = null
-                    host.handleExternalIntent(tab, it, request.hasGesture(), it.getStringExtra("browser_fallback_url"))
+                    host.handleExternalIntent(tab, it, it.getStringExtra("browser_fallback_url"))
                 }
                 return true
             }
             else -> {
                 if (!request.isForMainFrame) return true
-                host.handleExternalIntent(tab, Intent(Intent.ACTION_VIEW, uri), request.hasGesture(), null)
+                host.handleExternalIntent(tab, Intent(Intent.ACTION_VIEW, uri), null)
                 return true
             }
         }
-    }
-
-    /**
-     * A tapped link to another site that an app claims (TikTok, WhatsApp, Telegram, Play Store…) opens in that app,
-     * like Chrome does. Links within the current site stay here, so browsing tiktok.com in Eddy keeps working.
-     * shortcut: Android 11+ only (FLAG_ACTIVITY_REQUIRE_NON_BROWSER); Android 10 would need QUERY_ALL_PACKAGES.
-     */
-    private fun openInApp(view: WebView, uri: Uri): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || host.settings.externalLinks == ExternalLinks.NEVER) return false
-        if (UrlUtils.host(uri.toString()) == UrlUtils.host(tab.url)) return false
-        val intent = Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE)
-            .addFlags(Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER or Intent.FLAG_ACTIVITY_NEW_TASK)
-        // Throws ActivityNotFoundException when only browsers handle the link.
-        if (runCatching { view.context.startActivity(intent) }.isFailure) return false
-        // A new tab opened only to reach the app would be left empty behind it, like Chrome closes it.
-        if (tab.popup && !UrlUtils.isWebUrl(tab.url)) view.post { (view as? EddyWebView)?.let(host::closeWindow) }
-        return true
     }
 
     /**

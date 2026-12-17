@@ -74,6 +74,7 @@ import app.eddy.browser.ui.components.EddyIconButton
 import app.eddy.browser.ui.theme.Dimens
 import app.eddy.browser.util.UrlUtils
 import app.eddy.browser.util.readTextCapped
+import app.eddy.browser.browser.SnackbarTone
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -101,14 +102,14 @@ fun BookmarksScreen(vm: BrowserViewModel) {
         scope.launch {
             val html = vm.bookmarks.exportHtml()
             runCatching { withContext(Dispatchers.IO) { context.contentResolver.openOutputStream(uri)?.use { it.write(html.toByteArray()) } } }
-                .onSuccess { vm.snackbar(str(R.string.bookmarks_exported)) }.onFailure { vm.snackbar(str(R.string.export_failed)) }
+                .onSuccess { vm.snackbar(str(R.string.bookmarks_exported), tone = SnackbarTone.SUCCESS) }.onFailure { vm.snackbar(str(R.string.export_failed), tone = SnackbarTone.ERROR) }
         }
     }
     val import = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri ?: return@rememberLauncherForActivityResult
         scope.launch {
             val text = runCatching { withContext(Dispatchers.IO) { context.contentResolver.openInputStream(uri)?.readTextCapped() ?: error("too big") } }.getOrNull()
-            if (text == null) vm.snackbar(str(R.string.could_not_read_the_file_files_over_16_mb)) else vm.snackbar(str(R.string.imported_bookmarks, vm.bookmarks.importHtml(text)))
+            if (text == null) vm.snackbar(str(R.string.could_not_read_the_file_files_over_16_mb), tone = SnackbarTone.ERROR) else vm.snackbar(str(R.string.imported_bookmarks, vm.bookmarks.importHtml(text)), tone = SnackbarTone.SUCCESS)
         }
     }
 
@@ -203,9 +204,9 @@ private fun BookmarkRow(vm: BrowserViewModel, b: Bookmark, onEdit: () -> Unit) {
             DropdownMenuItem(text = { Text(str(R.string.copy_link)) }, leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) }, onClick = {
                 menu = false
                 context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("url", b.url))
-                vm.snackbar(str(R.string.copied))
+                vm.snackbar(str(R.string.copied), tone = SnackbarTone.SUCCESS)
             })
-            DropdownMenuItem(text = { Text(str(R.string.delete_4)) }, leadingIcon = { Icon(Icons.Rounded.Delete, null) }, onClick = { menu = false; vm.bookmarks.delete(b); vm.snackbar(str(R.string.bookmark_removed)) })
+            DropdownMenuItem(text = { Text(str(R.string.delete_4)) }, leadingIcon = { Icon(Icons.Rounded.Delete, null) }, onClick = { menu = false; vm.bookmarks.delete(b); vm.snackbar(str(R.string.bookmark_removed), tone = SnackbarTone.SUCCESS) })
         }
     }
 }

@@ -29,7 +29,6 @@ enum class ProtectionLevel {
     }
 }
 enum class HomepageMode { HOME, CUSTOM }
-enum class ExternalLinks { ASK, ALWAYS, NEVER }
 enum class TabLayout { GRID, LIST, COMPACT }
 enum class MotionPref { FULL, REDUCED }
 enum class HomeDensity { COMFORTABLE, COMPACT }
@@ -101,7 +100,6 @@ data class Settings(
     val searchSuggestions: Boolean = true,
     val homepageMode: HomepageMode = HomepageMode.HOME,
     val homepageUrl: String = "",
-    val externalLinks: ExternalLinks = ExternalLinks.ASK,
     val downloadLocation: DownloadLocation = DownloadLocation.DOWNLOADS,
     /** A folder the user picked through the system picker; empty means the built-in location. */
     val downloadTreeUri: String = "",

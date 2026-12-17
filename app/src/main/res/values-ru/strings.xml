@@ -212,8 +212,6 @@
     <string name="previous_result">Предыдущий результат</string>
     <string name="next_result">Следующий результат</string>
     <string name="close_find">Закрыть поиск</string>
-    <string name="open_in_another_app_2">Открыть в другом приложении?</string>
-    <string name="stay_here">Остаться здесь</string>
     <string name="download_this_file">Скачать этот файл?</string>
     <string name="it_is_also_being_sent_over_an_unencrypte">" К тому же он передаётся по незашифрованному соединению."</string>
     <string name="download_it_only_if_you_trust_this_site">" Скачивайте, только если доверяете этому сайту."</string>
@@ -535,8 +533,6 @@
     <string name="new_tab_opens">Новая вкладка открывает</string>
     <string name="custom_page">Свою страницу</string>
     <string name="not_set">Не задано</string>
-    <string name="open_links_in_other_apps">Открывать ссылки в других приложениях</string>
-    <string name="ask_first">Сначала спрашивать</string>
     <string name="always">Всегда</string>
     <string name="download_location">Папка для загрузок</string>
     <string name="behavior">Поведение</string>
@@ -661,7 +657,6 @@
     <string name="could_not_read_page_source">Не удалось прочитать исходный код страницы</string>
     <string name="eddy_could_not_load">Eddy не смог загрузить %1$s.</string>
     <string name="the_page">страницу</string>
-    <string name="page_wants_to_open_app">Эта страница хочет открыть ссылку в другом приложении:\n\n%1$s</string>
     <string name="unknown">неизвестно</string>
     <string name="issued_by">Выдан: %1$s</string>
     <string name="cert_expires">" · действует до %1$s"</string>

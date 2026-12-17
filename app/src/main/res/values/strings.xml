@@ -211,8 +211,6 @@
     <string name="previous_result">Previous result</string>
     <string name="next_result">Next result</string>
     <string name="close_find">Close find</string>
-    <string name="open_in_another_app_2">Open in another app?</string>
-    <string name="stay_here">Stay here</string>
     <string name="download_this_file">Download this file?</string>
     <string name="it_is_also_being_sent_over_an_unencrypte">" It is also being sent over an unencrypted connection."</string>
     <string name="download_it_only_if_you_trust_this_site">" Download it only if you trust this site."</string>
@@ -534,8 +532,6 @@ Each site, search engine and list host you contact can see your IP address and t
     <string name="new_tab_opens">New tab opens</string>
     <string name="custom_page">Custom page</string>
     <string name="not_set">Not set</string>
-    <string name="open_links_in_other_apps">Open links in other apps</string>
-    <string name="ask_first">Ask first</string>
     <string name="always">Always</string>
     <string name="download_location">Download location</string>
     <string name="behavior">Behavior</string>
@@ -662,7 +658,6 @@ Each site, search engine and list host you contact can see your IP address and t
     <string name="could_not_read_page_source">Could not read this page\'s source</string>
     <string name="eddy_could_not_load">Eddy could not load %1$s.</string>
     <string name="the_page">the page</string>
-    <string name="page_wants_to_open_app">This page wants to open a link in another app:\n\n%1$s</string>
     <string name="unknown">unknown</string>
     <string name="issued_by">Issued by %1$s</string>
     <string name="cert_expires">" · expires %1$s"</string>

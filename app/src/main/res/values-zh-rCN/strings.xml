@@ -209,8 +209,6 @@
     <string name="previous_result">上一个结果</string>
     <string name="next_result">下一个结果</string>
     <string name="close_find">关闭查找</string>
-    <string name="open_in_another_app_2">在其他应用中打开？</string>
-    <string name="stay_here">留在此处</string>
     <string name="download_this_file">下载此文件？</string>
     <string name="it_is_also_being_sent_over_an_unencrypte">此外，它正通过未加密的连接传输。</string>
     <string name="download_it_only_if_you_trust_this_site">请仅在你信任此网站时下载。</string>
@@ -532,8 +530,6 @@
     <string name="new_tab_opens">新标签页打开</string>
     <string name="custom_page">自定义页面</string>
     <string name="not_set">未设置</string>
-    <string name="open_links_in_other_apps">在其他应用中打开链接</string>
-    <string name="ask_first">先询问</string>
     <string name="always">始终</string>
     <string name="download_location">下载位置</string>
     <string name="behavior">行为</string>
@@ -658,7 +654,6 @@
     <string name="could_not_read_page_source">无法读取此页面的源代码</string>
     <string name="eddy_could_not_load">Eddy 无法加载%1$s。</string>
     <string name="the_page">该页面</string>
-    <string name="page_wants_to_open_app">此页面想在其他应用中打开链接：\n\n%1$s</string>
     <string name="unknown">未知</string>
     <string name="issued_by">颁发者：%1$s</string>
     <string name="cert_expires">" · 到期时间 %1$s"</string>

@@ -211,8 +211,6 @@
     <string name="previous_result">Résultat précédent</string>
     <string name="next_result">Résultat suivant</string>
     <string name="close_find">Fermer la recherche</string>
-    <string name="open_in_another_app_2">Ouvrir dans une autre appli ?</string>
-    <string name="stay_here">Rester ici</string>
     <string name="download_this_file">Télécharger ce fichier ?</string>
     <string name="it_is_also_being_sent_over_an_unencrypte">" De plus, il est envoyé via une connexion non chiffrée."</string>
     <string name="download_it_only_if_you_trust_this_site">" Ne le téléchargez que si vous faites confiance à ce site."</string>
@@ -534,8 +532,6 @@ Chaque site, moteur de recherche et hébergeur de liste que vous contactez peut 
     <string name="new_tab_opens">Le nouvel onglet ouvre</string>
     <string name="custom_page">Page personnalisée</string>
     <string name="not_set">Non défini</string>
-    <string name="open_links_in_other_apps">Ouvrir les liens dans d’autres applis</string>
-    <string name="ask_first">Demander d’abord</string>
     <string name="always">Toujours</string>
     <string name="download_location">Emplacement des téléchargements</string>
     <string name="behavior">Comportement</string>
@@ -660,7 +656,6 @@ Chaque site, moteur de recherche et hébergeur de liste que vous contactez peut 
     <string name="could_not_read_page_source">Impossible de lire la source de cette page</string>
     <string name="eddy_could_not_load">Eddy n’a pas pu charger %1$s.</string>
     <string name="the_page">la page</string>
-    <string name="page_wants_to_open_app">Cette page veut ouvrir un lien dans une autre appli :\n\n%1$s</string>
     <string name="unknown">inconnu</string>
     <string name="issued_by">Émis par %1$s</string>
     <string name="cert_expires">" · expire le %1$s"</string>

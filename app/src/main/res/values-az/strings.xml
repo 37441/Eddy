@@ -210,8 +210,6 @@
     <string name="previous_result">Əvvəlki nəticə</string>
     <string name="next_result">Növbəti nəticə</string>
     <string name="close_find">Axtarışı bağla</string>
-    <string name="open_in_another_app_2">Başqa tətbiqdə açılsın?</string>
-    <string name="stay_here">Burada qal</string>
     <string name="download_this_file">Bu fayl endirilsin?</string>
     <string name="it_is_also_being_sent_over_an_unencrypte">" Üstəlik, o şifrələnməmiş bağlantı ilə göndərilir."</string>
     <string name="download_it_only_if_you_trust_this_site">" Yalnız bu sayta etibar edirsinizsə endirin."</string>
@@ -533,8 +531,6 @@ Ayarlarınızı ixrac etsəniz (Ayarlar &gt; Əlavə &gt; Ayarları ixrac et), E
     <string name="new_tab_opens">Yeni tab açır</string>
     <string name="custom_page">Fərdi səhifə</string>
     <string name="not_set">Təyin edilməyib</string>
-    <string name="open_links_in_other_apps">Linkləri başqa tətbiqlərdə aç</string>
-    <string name="ask_first">Əvvəlcə soruş</string>
     <string name="always">Həmişə</string>
     <string name="download_location">Endirmə yeri</string>
     <string name="behavior">Davranış</string>
@@ -659,7 +655,6 @@ Ayarlarınızı ixrac etsəniz (Ayarlar &gt; Əlavə &gt; Ayarları ixrac et), E
     <string name="could_not_read_page_source">Bu səhifənin mənbə kodunu oxumaq mümkün olmadı</string>
     <string name="eddy_could_not_load">Eddy %1$s yükləyə bilmədi.</string>
     <string name="the_page">səhifəni</string>
-    <string name="page_wants_to_open_app">Bu səhifə linki başqa tətbiqdə açmaq istəyir:\n\n%1$s</string>
     <string name="unknown">naməlum</string>
     <string name="issued_by">Verən: %1$s</string>
     <string name="cert_expires">" · bitmə tarixi %1$s"</string>

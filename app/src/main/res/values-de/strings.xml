@@ -210,8 +210,6 @@
     <string name="previous_result">Vorheriges Ergebnis</string>
     <string name="next_result">Nächstes Ergebnis</string>
     <string name="close_find">Suche schließen</string>
-    <string name="open_in_another_app_2">In anderer App öffnen?</string>
-    <string name="stay_here">Hier bleiben</string>
     <string name="download_this_file">Diese Datei herunterladen?</string>
     <string name="it_is_also_being_sent_over_an_unencrypte">" Außerdem wird sie über eine unverschlüsselte Verbindung gesendet."</string>
     <string name="download_it_only_if_you_trust_this_site">" Lade sie nur herunter, wenn du dieser Website vertraust."</string>
@@ -533,8 +531,6 @@ Jede Website, Suchmaschine und jeder Listenanbieter, den du kontaktierst, kann d
     <string name="new_tab_opens">Neuer Tab öffnet</string>
     <string name="custom_page">Eigene Seite</string>
     <string name="not_set">Nicht festgelegt</string>
-    <string name="open_links_in_other_apps">Links in anderen Apps öffnen</string>
-    <string name="ask_first">Vorher fragen</string>
     <string name="always">Immer</string>
     <string name="download_location">Speicherort für Downloads</string>
     <string name="behavior">Verhalten</string>
@@ -659,7 +655,6 @@ Jede Website, Suchmaschine und jeder Listenanbieter, den du kontaktierst, kann d
     <string name="could_not_read_page_source">Der Quelltext dieser Seite konnte nicht gelesen werden</string>
     <string name="eddy_could_not_load">Eddy konnte %1$s nicht laden.</string>
     <string name="the_page">die Seite</string>
-    <string name="page_wants_to_open_app">Diese Seite möchte einen Link in einer anderen App öffnen:\n\n%1$s</string>
     <string name="unknown">unbekannt</string>
     <string name="issued_by">Ausgestellt von %1$s</string>
     <string name="cert_expires">" · läuft ab am %1$s"</string>

@@ -52,6 +52,7 @@ import app.eddy.browser.ui.components.SearchField
 import app.eddy.browser.ui.components.SiteIcon
 import app.eddy.browser.ui.components.EddyIconButton
 import app.eddy.browser.ui.theme.Dimens
+import app.eddy.browser.browser.SnackbarTone
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -76,7 +77,7 @@ fun HistoryScreen(vm: BrowserViewModel) {
                 EddyIconButton(Icons.Rounded.DeleteSweep, str(R.string.clear_history), { clearMenu = true })
                 DropdownMenu(clearMenu, { clearMenu = false }) {
                     listOf(str(R.string.last_hour) to TimeUnit.HOURS.toMillis(1), str(R.string.last_24_hours) to TimeUnit.DAYS.toMillis(1), str(R.string.last_7_days) to TimeUnit.DAYS.toMillis(7)).forEach { (label, ms) ->
-                        DropdownMenuItem(text = { Text(label) }, onClick = { clearMenu = false; vm.history.deleteSince(ms); vm.snackbar(str(R.string.history_cleared, label.lowercase())) })
+                        DropdownMenuItem(text = { Text(label) }, onClick = { clearMenu = false; vm.history.deleteSince(ms); vm.snackbar(str(R.string.history_cleared, label.lowercase()), tone = SnackbarTone.SUCCESS) })
                     }
                     DropdownMenuItem(text = { Text(str(R.string.all_time)) }, onClick = { clearMenu = false; confirmAll = true })
                 }
@@ -102,7 +103,7 @@ fun HistoryScreen(vm: BrowserViewModel) {
         ConfirmDialog(str(R.string.clear_all_history), str(R.string.eddy_will_erase_every_page_from_your_bro), str(R.string.clear_all), { confirmAll = false }) {
             confirmAll = false
             vm.history.clear()
-            vm.snackbar(str(R.string.history_cleared_2))
+            vm.snackbar(str(R.string.history_cleared_2), tone = SnackbarTone.SUCCESS)
         }
     }
 }
@@ -149,7 +150,7 @@ private fun HistoryRow(vm: BrowserViewModel, entry: HistoryEntry) {
             DropdownMenuItem(text = { Text(str(R.string.copy_link)) }, leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) }, onClick = {
                 menu = false
                 context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("url", entry.url))
-                vm.snackbar(str(R.string.copied))
+                vm.snackbar(str(R.string.copied), tone = SnackbarTone.SUCCESS)
             })
             DropdownMenuItem(text = { Text(str(R.string.delete_4)) }, leadingIcon = { Icon(Icons.Rounded.Delete, null) }, onClick = { menu = false; vm.history.delete(entry.id) })
         }

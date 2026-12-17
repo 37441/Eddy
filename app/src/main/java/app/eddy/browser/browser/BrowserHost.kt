@@ -28,7 +28,7 @@ interface BrowserHost {
 
     fun onPageFinished(tab: BrowserTab)
     fun onTitleChanged(tab: BrowserTab)
-    fun handleExternalIntent(tab: BrowserTab, intent: Intent, userGesture: Boolean, fallbackUrl: String?)
+    fun handleExternalIntent(tab: BrowserTab, intent: Intent, fallbackUrl: String?)
     fun requestFileChooser(callback: ValueCallback<Array<Uri>>, params: WebChromeClient.FileChooserParams): Boolean
     fun showCustomView(view: View, callback: WebChromeClient.CustomViewCallback)
     fun hideCustomView()

@@ -65,6 +65,7 @@ import app.eddy.browser.ui.components.ConfirmDialog
 import app.eddy.browser.ui.components.EmptyState
 import app.eddy.browser.ui.components.EddyIconButton
 import app.eddy.browser.ui.theme.Dimens
+import app.eddy.browser.browser.SnackbarTone
 import kotlinx.coroutines.launch
 import java.util.UUID
 import java.util.concurrent.TimeUnit
@@ -304,7 +305,7 @@ fun FilterListsSettings(vm: BrowserViewModel, s: Settings) {
         GroupDivider()
         ActionRow(
             if (updating) str(R.string.updating) else str(R.string.update_now),
-            { scope.launch { val fail = vm.blocker.update(s.filterLists); vm.launchSettings { it.copy(filterListsUpdatedAt = System.currentTimeMillis()) }; vm.snackbar(if (fail == 0) str(R.string.filter_lists_updated) else plural(R.plurals.lists_failed_to_update, fail)) } },
+            { scope.launch { val fail = vm.blocker.update(s.filterLists); vm.launchSettings { it.copy(filterListsUpdatedAt = System.currentTimeMillis()) }; vm.snackbar(if (fail == 0) str(R.string.filter_lists_updated) else plural(R.plurals.lists_failed_to_update, fail), tone = if (fail == 0) SnackbarTone.SUCCESS else SnackbarTone.ERROR) } },
             (if (s.filterListsUpdatedAt > 0) str(R.string.last_updated, DateUtils.getRelativeTimeSpanString(s.filterListsUpdatedAt)) else str(R.string.never_updated)) + " · " + plural(R.plurals.domains_active, rules),
             Icons.Rounded.Refresh,
         )

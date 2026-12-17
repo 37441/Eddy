@@ -37,7 +37,6 @@ sealed interface Prompt {
     ) : Prompt
 
     class HttpAuth(val host: String, val realm: String, val handler: HttpAuthHandler) : Prompt
-    class ExternalApp(val label: String?, val intent: Intent, val fallbackUrl: String?, val tabId: String) : Prompt
     class RemoveBookmark(val copies: List<Pair<Bookmark, String>>) : Prompt
 
     /** The page asked to read the clipboard (a "paste" button); nothing is sent unless the user allows it. */
@@ -58,7 +57,15 @@ sealed interface UiEffect {
     class Print(val adapter: PrintDocumentAdapter, val jobName: String) : UiEffect
 }
 
-class SnackbarMessage(val text: String, val actionLabel: String? = null, val action: (() -> Unit)? = null)
+/** How a snackbar should read: a plain notice, a success confirmation, or a failure. */
+enum class SnackbarTone { NEUTRAL, SUCCESS, ERROR }
+
+class SnackbarMessage(
+    val text: String,
+    val actionLabel: String? = null,
+    val action: (() -> Unit)? = null,
+    val tone: SnackbarTone = SnackbarTone.NEUTRAL,
+)
 
 /** Turns WebView permission callbacks into site-policy decisions, prompts and Android runtime requests. */
 class WebPermissionCoordinator(

@@ -47,7 +47,7 @@ fun LinkSheet(vm: BrowserViewModel, target: HitTarget, onDismiss: () -> Unit) {
     fun copy(text: String) {
         // The clipboard goes through Binder, which refuses anything past roughly 1 MB (a data: image URL).
         runCatching { context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("url", text)) }
-            .onSuccess { vm.snackbar(str(R.string.copied)) }.onFailure { vm.snackbar(str(R.string.too_large_to_copy)) }
+            .onSuccess { vm.snackbar(str(R.string.copied), tone = SnackbarTone.SUCCESS) }.onFailure { vm.snackbar(str(R.string.too_large_to_copy), tone = SnackbarTone.ERROR) }
     }
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {

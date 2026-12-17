@@ -62,6 +62,7 @@ import app.eddy.browser.ui.components.EmptyState
 import app.eddy.browser.ui.components.ScreenScaffold
 import app.eddy.browser.ui.components.EddyIconButton
 import app.eddy.browser.ui.theme.Dimens
+import app.eddy.browser.browser.SnackbarTone
 
 @Composable
 fun DownloadsScreen(vm: BrowserViewModel) {
@@ -134,7 +135,7 @@ private fun DownloadCard(vm: BrowserViewModel, d: DownloadEntity, progress: Live
                 // Only web links: data: and blob: URLs are useless (or huge) outside the page that made them.
                 if (d.url.startsWith("http")) EddyIconButton(Icons.Rounded.ContentCopy, str(R.string.copy_link), {
                     context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("url", d.url))
-                    vm.snackbar(str(R.string.copied))
+                    vm.snackbar(str(R.string.copied), tone = SnackbarTone.SUCCESS)
                 })
                 when (d.status) {
                     DownloadStatus.RUNNING, DownloadStatus.QUEUED -> {

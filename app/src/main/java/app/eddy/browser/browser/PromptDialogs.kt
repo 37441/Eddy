@@ -47,13 +47,6 @@ fun PromptHost(vm: BrowserViewModel) {
             },
             confirmButton = { TextButton(onClick = { vm.dismissPrompt(p) }) { Text(str(R.string.cancel)) } },
         )
-        is Prompt.ExternalApp -> AlertDialog(
-            onDismissRequest = { vm.answerExternal(p, false) },
-            title = { Text(str(R.string.open_in_another_app_2)) },
-            text = { Text(str(R.string.page_wants_to_open_app, p.intent.dataString ?: p.intent.`package` ?: str(R.string.unknown))) },
-            confirmButton = { TextButton(onClick = { vm.answerExternal(p, true) }) { Text(str(R.string.open)) } },
-            dismissButton = { TextButton(onClick = { vm.answerExternal(p, false) }) { Text(str(R.string.stay_here)) } },
-        )
         is Prompt.RiskyDownload -> AlertDialog(
             onDismissRequest = { vm.answerRiskyDownload(p, false) },
             title = { Text(str(R.string.download_this_file)) },

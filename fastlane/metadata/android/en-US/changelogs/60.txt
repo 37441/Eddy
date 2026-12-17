@@ -1,0 +1,3 @@
+* The snackbar has a new look: a rounded card with a colored badge — green for success, red for failures.
+* Links that open another app now go straight there; the "Open links in other apps" setting is gone.
+* Baidu and Bing result pages no longer keep a promo card pinned to the bottom.

@@ -72,7 +72,6 @@ import app.eddy.browser.browser.BrowserViewModel
 import app.eddy.browser.browser.Screen
 import app.eddy.browser.data.models.CloseTabBehavior
 import app.eddy.browser.data.models.DownloadLocation
-import app.eddy.browser.data.models.ExternalLinks
 import app.eddy.browser.data.models.HomepageMode
 import app.eddy.browser.data.models.Settings
 import app.eddy.browser.data.models.TabLayout
@@ -83,6 +82,7 @@ import app.eddy.browser.ui.components.EddyIconButton
 import app.eddy.browser.ui.components.ScreenScaffold
 import app.eddy.browser.ui.components.SearchField
 import app.eddy.browser.ui.components.TextInputDialog
+import app.eddy.browser.browser.SnackbarTone
 import androidx.compose.ui.text.input.KeyboardType
 
 @Composable
@@ -204,12 +204,6 @@ private fun GeneralSettings(vm: BrowserViewModel, s: Settings) {
             GroupDivider()
             ActionRow(str(R.string.custom_page), { editHome = true }, s.homepageUrl.ifBlank { str(R.string.not_set) })
         }
-        GroupDivider()
-        ChoiceRow(
-            str(R.string.open_links_in_other_apps), ExternalLinks.entries, s.externalLinks,
-            { when (it) { ExternalLinks.ASK -> str(R.string.ask_first); ExternalLinks.ALWAYS -> str(R.string.always); ExternalLinks.NEVER -> str(R.string.never) } },
-            { v -> vm.launchSettings { it.copy(externalLinks = v) } },
-        )
     }
     SettingsGroup(str(R.string.downloads)) {
         ChoiceRow(
@@ -272,7 +266,7 @@ private fun AdvancedSettings(vm: BrowserViewModel, s: Settings) {
         scope.launch {
             val json = vm.store.exportJson()
             runCatching { withContext(Dispatchers.IO) { context.contentResolver.openOutputStream(uri)?.use { it.write(json.toByteArray()) } ?: error("no stream") } }
-                .onSuccess { vm.snackbar(str(R.string.settings_exported)) }.onFailure { vm.snackbar(str(R.string.export_failed)) }
+                .onSuccess { vm.snackbar(str(R.string.settings_exported), tone = SnackbarTone.SUCCESS) }.onFailure { vm.snackbar(str(R.string.export_failed), tone = SnackbarTone.ERROR) }
         }
     }
     val import = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -280,9 +274,9 @@ private fun AdvancedSettings(vm: BrowserViewModel, s: Settings) {
         scope.launch {
             val text = runCatching { withContext(Dispatchers.IO) { context.contentResolver.openInputStream(uri)?.readTextCapped() } }.getOrNull()
             when {
-                text == null -> vm.snackbar(str(R.string.could_not_read_the_file_files_over_16_mb))
-                vm.store.importJson(text) -> vm.snackbar(str(R.string.settings_imported))
-                else -> vm.snackbar(str(R.string.not_an_eddy_settings_file))
+                text == null -> vm.snackbar(str(R.string.could_not_read_the_file_files_over_16_mb), tone = SnackbarTone.ERROR)
+                vm.store.importJson(text) -> vm.snackbar(str(R.string.settings_imported), tone = SnackbarTone.SUCCESS)
+                else -> vm.snackbar(str(R.string.not_an_eddy_settings_file), tone = SnackbarTone.ERROR)
             }
         }
     }

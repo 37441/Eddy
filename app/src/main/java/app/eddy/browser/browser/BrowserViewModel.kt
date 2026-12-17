@@ -45,7 +45,6 @@ import androidx.webkit.JavaScriptReplyProxy
 import org.json.JSONArray
 import org.json.JSONObject
 import app.eddy.browser.data.models.DataType
-import app.eddy.browser.data.models.ExternalLinks
 import app.eddy.browser.data.models.HomepageMode
 import app.eddy.browser.data.models.SearchEngine
 import app.eddy.browser.data.models.Settings
@@ -1049,8 +1048,13 @@ class BrowserViewModel(private val app: Application) : AndroidViewModel(app), Br
         }
     }
 
-    fun snackbar(text: String, action: String? = null, block: (() -> Unit)? = null) {
-        snackbarChannel.trySend(SnackbarMessage(text, action, block))
+    fun snackbar(
+        text: String,
+        action: String? = null,
+        block: (() -> Unit)? = null,
+        tone: SnackbarTone = SnackbarTone.NEUTRAL,
+    ) {
+        snackbarChannel.trySend(SnackbarMessage(text, action, block, tone))
     }
 
     // ---- passwords ------------------------------------------------------------------------
@@ -1157,13 +1161,6 @@ class BrowserViewModel(private val app: Application) : AndroidViewModel(app), Br
         prompts.remove(prompt)
     }
 
-    fun answerExternal(prompt: Prompt.ExternalApp, open: Boolean) {
-        prompts.remove(prompt)
-        val tab = tabs.tabs.firstOrNull { it.id == prompt.tabId } ?: return
-        if (tab.id != tabs.selectedId) return
-        if (open) launchExternal(tab, prompt.intent, prompt.fallbackUrl) else externalFallback(tab, prompt.fallbackUrl)
-    }
-
     private fun externalFallback(tab: BrowserTab, url: String?) {
         if (tab.id == tabs.selectedId && tab in tabs.tabs && url != null && UrlUtils.isWebUrl(url)) tabs.load(tab, url)
     }
@@ -1173,7 +1170,7 @@ class BrowserViewModel(private val app: Application) : AndroidViewModel(app), Br
         val closeEmptyPopup = { if (tab.popup && !UrlUtils.isWebUrl(tab.url)) tabs.close(tab, remember = false) }
         effects.trySend(UiEffect.Launch(intent, onSuccess = closeEmptyPopup) {
             if (fallback != null && UrlUtils.isWebUrl(fallback)) externalFallback(tab, fallback)
-            else snackbar(str(R.string.no_app_can_open_this))
+            else snackbar(str(R.string.no_app_can_open_this), tone = SnackbarTone.ERROR)
         })
     }
 
@@ -1207,7 +1204,7 @@ class BrowserViewModel(private val app: Application) : AndroidViewModel(app), Br
         if (!tab.incognito && tab.lastHistoryUrl == tab.url) history.updateTitle(tab.lastHistoryId, tab.title)
     }
 
-    override fun handleExternalIntent(tab: BrowserTab, intent: Intent, userGesture: Boolean, fallbackUrl: String?) {
+    override fun handleExternalIntent(tab: BrowserTab, intent: Intent, fallbackUrl: String?) {
         if (tab.id != tabs.selectedId || tab !in tabs.tabs) return
         // intent:#Intent;package=…;end has no data to hand over; the page's fallback is all that is left.
         val data = intent.data ?: return externalFallback(tab, fallbackUrl)
@@ -1216,14 +1213,7 @@ class BrowserViewModel(private val app: Application) : AndroidViewModel(app), Br
         // components, selectors, flags, or extras.
         val safe = Intent(Intent.ACTION_VIEW, data).addCategory(Intent.CATEGORY_BROWSABLE)
         intent.`package`?.takeUnless { it == app.packageName }?.let(safe::setPackage)
-        if (!userGesture || settings.externalLinks == ExternalLinks.NEVER) {
-            // Redirects that no one asked for never leave the browser.
-            if (fallbackUrl != null && UrlUtils.isWebUrl(fallbackUrl)) externalFallback(tab, fallbackUrl)
-            else if (userGesture) snackbar(str(R.string.opening_other_apps_is_turned_off))
-            return
-        }
-        if (settings.externalLinks == ExternalLinks.ALWAYS) launchExternal(tab, safe, fallbackUrl)
-        else prompts.add(Prompt.ExternalApp(null, safe, fallbackUrl, tab.id))
+        launchExternal(tab, safe, fallbackUrl)
     }
 
     override fun requestFileChooser(callback: ValueCallback<Array<Uri>>, params: WebChromeClient.FileChooserParams): Boolean =

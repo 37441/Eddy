@@ -1,0 +1,3 @@
+* El aviso inferior tiene un aspecto nuevo: una tarjeta redondeada con una insignia de color, verde si todo va bien y roja si algo falla.
+* Los enlaces que abren otra aplicación ahora van directos a ella; el ajuste "Abrir enlaces en otras apps" ha desaparecido.
+* Las páginas de resultados de Baidu y Bing ya no mantienen una tarjeta promocional fija al pie.

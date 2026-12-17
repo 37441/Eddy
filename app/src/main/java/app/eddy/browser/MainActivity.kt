@@ -49,6 +49,7 @@ import app.eddy.browser.browser.BrowserViewModel
 import app.eddy.browser.browser.MediaService
 import app.eddy.browser.browser.UiEffect
 import app.eddy.browser.data.models.ThemeMode
+import app.eddy.browser.browser.SnackbarTone
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.launch
 import java.io.File
@@ -207,15 +208,15 @@ class MainActivity : ComponentActivity() {
                 startActivity(effect.intent)
                 effect.onSuccess?.invoke()
             } catch (_: ActivityNotFoundException) {
-                effect.onFailure?.invoke() ?: vm.snackbar(str(R.string.no_app_can_open_this))
+                effect.onFailure?.invoke() ?: vm.snackbar(str(R.string.no_app_can_open_this), tone = SnackbarTone.ERROR)
             } catch (_: SecurityException) {
-                effect.onFailure?.invoke() ?: vm.snackbar(str(R.string.could_not_open_this))
+                effect.onFailure?.invoke() ?: vm.snackbar(str(R.string.could_not_open_this), tone = SnackbarTone.ERROR)
             }
             is UiEffect.Print -> try {
                 getSystemService(PrintManager::class.java)
                     .print(effect.jobName, effect.adapter, PrintAttributes.Builder().build())
             } catch (_: Exception) {
-                vm.snackbar(str(R.string.could_not_print_this_page))
+                vm.snackbar(str(R.string.could_not_print_this_page), tone = SnackbarTone.ERROR)
             }
             is UiEffect.OpenFile -> try {
                 startActivity(
@@ -223,7 +224,7 @@ class MainActivity : ComponentActivity() {
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
                 )
             } catch (_: Exception) {
-                vm.snackbar(str(R.string.no_app_can_open_this_file_or_it_was_move))
+                vm.snackbar(str(R.string.no_app_can_open_this_file_or_it_was_move), tone = SnackbarTone.ERROR)
             }
         }
     }

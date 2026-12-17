@@ -22,6 +22,8 @@ class EddyWebView(private val ctx: MutableContextWrapper) : WebView(ctx) {
     var desktopScript: ScriptHandler? = null
     var cosmeticScript: ScriptHandler? = null
     var youtubeScript: ScriptHandler? = null
+    /** Hides the search engines' own promo card pinned to the bottom of their result pages. */
+    var searchPromoScript: ScriptHandler? = null
     /** Start-up handlers for user scripts installed for the page's origin; replaced on every navigation. */
     var userScripts: List<ScriptHandler> = emptyList()
     /** Holds the GM bridge so its coroutine scope can be cancelled with the tab. */

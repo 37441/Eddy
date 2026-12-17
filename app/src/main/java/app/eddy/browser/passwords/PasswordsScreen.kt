@@ -81,6 +81,7 @@ import app.eddy.browser.ui.components.SiteIcon
 import app.eddy.browser.ui.theme.Dimens
 import app.eddy.browser.util.UrlUtils
 import app.eddy.browser.util.readTextCapped
+import app.eddy.browser.browser.SnackbarTone
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -136,8 +137,8 @@ fun PasswordsScreen(vm: BrowserViewModel) {
         run {
             val (csv, count) = vm.passwords.exportCsv()
             runCatching { withContext(Dispatchers.IO) { context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(csv.toByteArray()) } } }
-                .onSuccess { vm.snackbar(str(R.string.exported_passwords_the_file_is_not_encry, count)) }
-                .onFailure { vm.snackbar(str(R.string.export_failed)) }
+                .onSuccess { vm.snackbar(str(R.string.exported_passwords_the_file_is_not_encry, count), tone = SnackbarTone.SUCCESS) }
+                .onFailure { vm.snackbar(str(R.string.export_failed), tone = SnackbarTone.ERROR) }
         }
     }
     LaunchedEffect(needsUnlock, pendingImport) {
@@ -146,11 +147,12 @@ fun PasswordsScreen(vm: BrowserViewModel) {
         pendingImport = null
         run {
             val text = runCatching { withContext(Dispatchers.IO) { context.contentResolver.openInputStream(uri)?.readTextCapped() ?: error("too big") } }.getOrNull()
-            if (text == null) return@LaunchedEffect vm.snackbar(str(R.string.could_not_read_the_file_files_over_16_mb))
+            if (text == null) return@LaunchedEffect vm.snackbar(str(R.string.could_not_read_the_file_files_over_16_mb), tone = SnackbarTone.ERROR)
             val r = vm.passwords.importCsv(text)
             vm.snackbar(
                 if (!r.recognised) str(R.string.this_file_is_not_a_password_csv)
                 else str(R.string.imported_new_updated, r.added, r.updated) + if (r.unchanged + r.skipped > 0) str(R.string.skipped_suffix, r.unchanged + r.skipped) else "",
+                tone = if (r.recognised) SnackbarTone.SUCCESS else SnackbarTone.ERROR,
             )
         }
     }
@@ -167,7 +169,7 @@ fun PasswordsScreen(vm: BrowserViewModel) {
                         DropdownMenuItem(text = { Text(str(R.string.export_to_csv)) }, onClick = { overflow = false; confirmExport = true })
                         DropdownMenuItem(
                             text = { Text(str(R.string.reset_never_save_sites)) },
-                            onClick = { overflow = false; vm.passwords.resetNeverSave(); vm.snackbar(str(R.string.eddy_will_offer_to_save_passwords_on_eve)) },
+                            onClick = { overflow = false; vm.passwords.resetNeverSave(); vm.snackbar(str(R.string.eddy_will_offer_to_save_passwords_on_eve), tone = SnackbarTone.SUCCESS) },
                         )
                     }
                 }

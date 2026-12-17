@@ -101,7 +101,6 @@ class SettingsStore(private val context: Context) {
         val suggestions = booleanPreferencesKey("suggestions")
         val homepageMode = stringPreferencesKey("homepage_mode")
         val homepageUrl = stringPreferencesKey("homepage_url")
-        val external = stringPreferencesKey("external_links")
         val downloadLocation = stringPreferencesKey("download_location")
         val downloadTreeUri = stringPreferencesKey("download_tree_uri")
         val downloadTreeName = stringPreferencesKey("download_tree_name")
@@ -173,7 +172,6 @@ class SettingsStore(private val context: Context) {
             searchSuggestions = this[K.suggestions] ?: d.searchSuggestions,
             homepageMode = this[K.homepageMode].toEnum(d.homepageMode),
             homepageUrl = this[K.homepageUrl] ?: "",
-            externalLinks = this[K.external].toEnum(d.externalLinks),
             downloadLocation = this[K.downloadLocation].toEnum(d.downloadLocation),
             downloadTreeUri = this[K.downloadTreeUri].orEmpty(),
             downloadTreeName = this[K.downloadTreeName].orEmpty(),
@@ -238,7 +236,6 @@ class SettingsStore(private val context: Context) {
         this[K.suggestions] = s.searchSuggestions
         this[K.homepageMode] = s.homepageMode.name
         this[K.homepageUrl] = s.homepageUrl
-        this[K.external] = s.externalLinks.name
         this[K.downloadLocation] = s.downloadLocation.name
         this[K.downloadTreeUri] = s.downloadTreeUri
         this[K.downloadTreeName] = s.downloadTreeName

@@ -47,7 +47,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
@@ -112,6 +111,7 @@ import app.eddy.browser.ui.animation.effectSpring
 import app.eddy.browser.ui.animation.rememberHaptics
 import app.eddy.browser.ui.animation.spatialSpring
 import app.eddy.browser.ui.components.ChoiceDialog
+import app.eddy.browser.ui.components.EddySnackbar
 import app.eddy.browser.ui.components.LocalFavicons
 import app.eddy.browser.ui.theme.Dimens
 import app.eddy.browser.ui.theme.EddyTheme
@@ -195,9 +195,12 @@ fun BrowserRoot(vm: BrowserViewModel) {
                 }
 
                 val snackbar = remember { SnackbarHostState() }
+                // The tone travels alongside the host state: SnackbarHostState only carries text.
+                var currentMessage by remember { mutableStateOf<SnackbarMessage?>(null) }
                 LaunchedEffect(Unit) {
                     vm.snackbars.collect { m ->
                         snackbar.currentSnackbarData?.dismiss()
+                        currentMessage = m
                         val r = snackbar.showSnackbar(m.text, m.actionLabel, duration = SnackbarDuration.Short)
                         if (r == SnackbarResult.ActionPerformed) m.action?.invoke()
                     }
@@ -220,7 +223,11 @@ fun BrowserRoot(vm: BrowserViewModel) {
                     val dismiss = key(data) {
                         rememberSwipeToDismissBoxState(confirmValueChange = { it == SwipeToDismissBoxValue.Settled || run { data.dismiss(); true } })
                     }
-                    SwipeToDismissBox(dismiss, backgroundContent = {}) { Snackbar(data) }
+                    SwipeToDismissBox(dismiss, backgroundContent = {}) {
+                        // The tone is matched by text so an outgoing card never borrows the next message's colour.
+                        val match = currentMessage?.takeIf { it.text == data.visuals.message }
+                        EddySnackbar(data, match ?: SnackbarMessage(data.visuals.message))
+                    }
                 }
 
                 AnimatedVisibility(

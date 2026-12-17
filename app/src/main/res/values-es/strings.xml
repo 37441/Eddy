@@ -211,8 +211,6 @@
     <string name="previous_result">Resultado anterior</string>
     <string name="next_result">Resultado siguiente</string>
     <string name="close_find">Cerrar búsqueda</string>
-    <string name="open_in_another_app_2">¿Abrir en otra app?</string>
-    <string name="stay_here">Quedarse aquí</string>
     <string name="download_this_file">¿Descargar este archivo?</string>
     <string name="it_is_also_being_sent_over_an_unencrypte">" Además, se envía por una conexión sin cifrar."</string>
     <string name="download_it_only_if_you_trust_this_site">" Descárgalo solo si confías en este sitio."</string>
@@ -534,8 +532,6 @@ Cada sitio, buscador y servidor de listas con el que contactas puede ver tu dire
     <string name="new_tab_opens">Al abrir una pestaña nueva</string>
     <string name="custom_page">Página personalizada</string>
     <string name="not_set">Sin configurar</string>
-    <string name="open_links_in_other_apps">Abrir enlaces en otras apps</string>
-    <string name="ask_first">Preguntar antes</string>
     <string name="always">Siempre</string>
     <string name="download_location">Ubicación de descargas</string>
     <string name="behavior">Comportamiento</string>
@@ -660,7 +656,6 @@ Cada sitio, buscador y servidor de listas con el que contactas puede ver tu dire
     <string name="could_not_read_page_source">No se pudo leer el código fuente de esta página</string>
     <string name="eddy_could_not_load">Eddy no pudo cargar %1$s.</string>
     <string name="the_page">la página</string>
-    <string name="page_wants_to_open_app">Esta página quiere abrir un enlace en otra app:\n\n%1$s</string>
     <string name="unknown">desconocido</string>
     <string name="issued_by">Emitido por %1$s</string>
     <string name="cert_expires">" · caduca el %1$s"</string>

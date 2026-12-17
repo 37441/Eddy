@@ -250,18 +250,25 @@ class WebViewFactory(private val appContext: Context, private val host: BrowserH
         }
     }
 
-    /** Request blocking removes the ad but leaves its empty slot behind; this hides the slot too. */
+    /**
+     * Request blocking removes the ad but leaves its empty slot behind; this hides the slot too. Search engines
+     * additionally pin a promo card to the bottom of their result pages — page DOM, not an ad request — so
+     * [SEARCH_PROMO_SCRIPT] clears that as well.
+     */
     @SuppressLint("RequiresFeature")
     private fun applyCosmetic(view: EddyWebView, active: Boolean) {
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return
         if (active && view.cosmeticScript == null) {
             view.cosmeticScript = WebViewCompat.addDocumentStartJavaScript(view, COSMETIC_SCRIPT, setOf("*"))
             view.youtubeScript = WebViewCompat.addDocumentStartJavaScript(view, YOUTUBE_SCRIPT, YOUTUBE_ORIGINS)
+            view.searchPromoScript = WebViewCompat.addDocumentStartJavaScript(view, SEARCH_PROMO_SCRIPT, SEARCH_PROMO_ORIGINS)
         } else if (!active) {
             view.cosmeticScript?.remove()
             view.cosmeticScript = null
             view.youtubeScript?.remove()
             view.youtubeScript = null
+            view.searchPromoScript?.remove()
+            view.searchPromoScript = null
         }
     }
 
@@ -418,6 +425,23 @@ class WebViewFactory(private val appContext: Context, private val host: BrowserH
             "(function(){var s=document.createElement('style');s.textContent='" + COSMETIC_CSS + "';" +
                 "(document.head||document.documentElement).appendChild(s)})()"
         private val YOUTUBE_ORIGINS = setOf("https://*.youtube.com", "https://www.youtube-nocookie.com")
+        /**
+         * Baidu and Bing pin their own promo card to the bottom of the result page ("房贷怎么算？…立即去算",
+         * "微软必应…点击下载"). It is page DOM, not an ad request, so the request blocker cannot reach it and it
+         * covers the content. The card is inserted after load, so a stylesheet alone would let it flash in — the
+         * observer removes it as soon as it lands, and the CSS keeps it out of the first paint.
+         */
+        private val SEARCH_PROMO_ORIGINS = setOf("https://*.baidu.com", "https://*.bing.com")
+        private const val SEARCH_PROMO_SCRIPT =
+            "(function(){" +
+                "var S='[class*=\"box-navigator-new-root\"],#bnp_rich_div';" +
+                "var s=document.createElement('style');s.textContent=S+'{display:none!important}';" +
+                "(document.head||document.documentElement).appendChild(s);" +
+                "function f(){(document.body||document.documentElement).querySelectorAll(S).forEach(function(e){e.remove()})}" +
+                "f();" +
+                "if(document.body)new MutationObserver(f).observe(document.body,{childList:true,subtree:true});" +
+                "else document.addEventListener('DOMContentLoaded',f)" +
+                "})()"
         /**
          * YouTube streams ads from the same hosts as videos, so request blocking cannot catch them. This strips
          * the ad fields from player responses before the player reads them. Ads that still get through are

@@ -194,7 +194,7 @@ class BrowserAuditTest {
         main {
             selected = vm.tabs.selected!!
             val background = vm.tabs.newTab("about:blank", select = false)
-            vm.handleExternalIntent(background, Intent(Intent.ACTION_VIEW, Uri.parse("missing://test")), false, "https://example.com/")
+            vm.handleExternalIntent(background, Intent(Intent.ACTION_VIEW, Uri.parse("missing://test")), "https://example.com/")
             assertEquals("Background frame replaced foreground page", "", selected.url)
         }
     }
@@ -635,9 +635,7 @@ class BrowserAuditTest {
 
     @Test fun unavailableExternalAppUsesFallback() {
         HttpFixture().use { server ->
-            main { vm.launchSettings { it.copy(externalLinks = app.eddy.browser.data.models.ExternalLinks.ALWAYS) } }
-            await { vm.settings.externalLinks == app.eddy.browser.data.models.ExternalLinks.ALWAYS }
-            main { vm.handleExternalIntent(vm.tabs.selected!!, Intent(Intent.ACTION_VIEW, Uri.parse("eddy-audit-missing://test")), true, server.origin + "/a") }
+            main { vm.handleExternalIntent(vm.tabs.selected!!, Intent(Intent.ACTION_VIEW, Uri.parse("eddy-audit-missing://test")), server.origin + "/a") }
             await { vm.tabs.selected!!.title == "A" && !vm.tabs.selected!!.isLoading }
         }
     }
@@ -826,7 +824,7 @@ class BrowserAuditTest {
         HttpFixture().use { server ->
             main {
                 val intent = Intent.parseUri("intent:#Intent;package=com.audit.missing;end", Intent.URI_INTENT_SCHEME)
-                vm.handleExternalIntent(vm.tabs.selected!!, intent, true, server.origin + "/b")
+                vm.handleExternalIntent(vm.tabs.selected!!, intent, server.origin + "/b")
             }
             await { vm.tabs.selected!!.title == "B" && !vm.tabs.selected!!.isLoading }
         }
